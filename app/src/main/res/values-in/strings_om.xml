@@ -1846,7 +1846,13 @@
     <string name="om_term_new_session_started">Sesi baru dimulai</string>
     <string name="om_term_process_terminated">Proses dihentikan</string>
     <string name="om_termex_installer_error_format">Error membuka penginstal: %1$s</string>
-    <string name="om_termex_dialog_desc">Ekstensi ini memasang GNU Bash 5, coreutils, curl, grep, awk, sed, tar, dan xz agar skrip shell lanjutan berjalan tanpa batasan /system/bin/sh Android.\n\nAndroid memasangnya sebagai APK add-on kecil (~10 MB) yang dibuat otomatis dari paket resmi Termux untuk CPU Anda (%1$s). Juga kompatibel dengan MT Termex.</string>
+    <string name="om_termex_dialog_desc">Pasang APK ekstensi tepercaya yang kompatibel dengan TermEx dan sudah ada di perangkat ini. VoidRoot tidak mengunduh atau membangun paket ekstensi.</string>
+    <string name="om_apps_needs_root">Tindakan ini memerlukan akses root.</string>
+    <string name="om_audit_elf_header">/* LAPORAN AUDIT BINER ELF HASIL KOMPILASI C/C++ */</string>
+    <string name="om_audit_elf_syscalls_header_format">/* PANGGILAN SISTEM &amp; SIMBOL TERDETEKSI (%1$d) */</string>
+    <string name="om_audit_proc_queries">Kueri /proc</string>
+    <string name="om_dfroot_item_data_caches_title">/data/data/ dan cache</string>
+    <string name="om_nav_root_subtitle">/ (root sistem)</string>
     <string name="om_termex_install_local_format">Pasang APK lokal (%1$s • %2$s MB)</string>
     <string name="om_termex_download_install">Unduh &amp; pasang</string>
     <string name="om_termex_pick_apk">Pilih APK</string>

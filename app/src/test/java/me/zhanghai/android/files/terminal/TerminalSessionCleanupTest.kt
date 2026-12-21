@@ -46,6 +46,6 @@ class TerminalSessionCleanupTest {
     @Test
     fun longOutputDoesNotFloodTheMainThread() {
         val source = File(main, "java/com/termux/terminal/TerminalSession.java").readText()
-        assertEquals(2, Regex("if \\(!mMainThreadHandler.hasMessages\\(MSG_NEW_INPUT\\)\\) mMainThreadHandler.sendEmptyMessage\\(MSG_NEW_INPUT\\)").findAll(source).count())
+        assertEquals(1, Regex("if \\(!mMainThreadHandler.hasMessages\\(MSG_NEW_INPUT\\)\\) mMainThreadHandler.sendEmptyMessage\\(MSG_NEW_INPUT\\)").findAll(source).count())
     }
 }

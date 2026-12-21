@@ -1848,7 +1848,13 @@
     <string name="om_term_new_session_started">已启动新会话</string>
     <string name="om_term_process_terminated">进程已终止</string>
     <string name="om_termex_installer_error_format">启动安装程序出错：%1$s</string>
-    <string name="om_termex_dialog_desc">此扩展会安装 GNU Bash 5、coreutils、curl、grep、awk、sed、tar 和 xz，让高级 shell 脚本不受 Android /system/bin/sh 的限制。\n\nAndroid 会将其作为一个小型附加 APK（约 10 MB）安装，该 APK 根据你的 CPU (%1$s) 从官方 Termux 软件包自动构建，也兼容 MT Termex。</string>
+    <string name="om_termex_dialog_desc">安装你已保存在此设备上、可信且兼容 TermEx 的扩展 APK。VoidRoot 不会下载或构建扩展包。</string>
+    <string name="om_apps_needs_root">此操作需要 root 权限。</string>
+    <string name="om_audit_elf_header">/* C/C++ 编译 ELF 二进制审计报告 */</string>
+    <string name="om_audit_elf_syscalls_header_format">/* 检测到的系统调用和符号（%1$d） */</string>
+    <string name="om_audit_proc_queries">/proc 查询</string>
+    <string name="om_dfroot_item_data_caches_title">/data/data/ 和缓存</string>
+    <string name="om_nav_root_subtitle">/（系统根目录）</string>
     <string name="om_termex_install_local_format">安装本地 APK (%1$s • %2$s MB)</string>
     <string name="om_termex_download_install">下载并安装</string>
     <string name="om_termex_pick_apk">选择 APK</string>

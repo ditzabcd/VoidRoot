@@ -1847,7 +1847,13 @@
     <string name="om_term_new_session_started">Nova sessão iniciada</string>
     <string name="om_term_process_terminated">Processo encerrado</string>
     <string name="om_termex_installer_error_format">Erro ao abrir o instalador: %1$s</string>
-    <string name="om_termex_dialog_desc">Esta extensão instala GNU Bash 5, coreutils, curl, grep, awk, sed, tar e xz para que scripts avançados funcionem sem as limitações do /system/bin/sh do Android.\n\nO Android a instala como um pequeno APK complementar (~10 MB), gerado automaticamente a partir dos pacotes oficiais do Termux para a sua CPU (%1$s). Também é compatível com o MT Termex.</string>
+    <string name="om_termex_dialog_desc">Instale um APK de extensão confiável e compatível com TermEx que já esteja neste dispositivo. O VoidRoot não baixa nem compila pacotes de extensão.</string>
+    <string name="om_apps_needs_root">Esta ação requer acesso root.</string>
+    <string name="om_audit_elf_header">/* RELATÓRIO DE AUDITORIA DE BINÁRIO ELF COMPILADO EM C/C++ */</string>
+    <string name="om_audit_elf_syscalls_header_format">/* CHAMADAS DE SISTEMA E SÍMBOLOS DETECTADOS (%1$d) */</string>
+    <string name="om_audit_proc_queries">Consultas de /proc</string>
+    <string name="om_dfroot_item_data_caches_title">/data/data/ e caches</string>
+    <string name="om_nav_root_subtitle">/ (raiz do sistema)</string>
     <string name="om_termex_install_local_format">Instalar APK local (%1$s • %2$s MB)</string>
     <string name="om_termex_download_install">Baixar e instalar</string>
     <string name="om_termex_pick_apk">Escolher APK</string>

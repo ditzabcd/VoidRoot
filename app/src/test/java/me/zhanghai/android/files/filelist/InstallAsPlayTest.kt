@@ -27,9 +27,9 @@ class InstallAsPlayTest {
     fun singleApkInstallsUseTheSameSwitch() {
         val src = (File("src/main").takeIf { it.isDirectory } ?: File("app/src/main"))
             .resolve("java/me/zhanghai/android/files/filelist/ApkInstallHelper.kt").readText()
-        // Root and Shizuku single-APK commands both carry the flag.
+        // The authorized root shell install carries the configured installer flag.
         val command = "pm install -r -d -t \$grantPermFlag\$bypassLowTargetFlag\${playInstallerFlag()}"
-        assertTrue(src.split(command).size - 1 == 2)
-        assertTrue(src.contains("asPlay = installAsPlay()"))
+        assertTrue(src.contains(command))
+        assertTrue(src.contains("private fun playInstallerFlag()"))
     }
 }

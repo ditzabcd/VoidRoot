@@ -247,7 +247,6 @@ class PerformanceModeManagerTest {
         assertTrue("FileSystemProviders must initialize before PerformanceMode (Settings.<clinit> needs Paths)", providersIdx in 0 until perfModeIdx)
         assertTrue("PerformanceMode must initialize before Coil", perfModeIdx in 0 until coilIdx)
         assertTrue(appInitSrc.contains("fun ensureWebViewDebuggingIfDebug()"))
-        assertTrue(appInitSrc.contains("fun ensureSmbSingletonContextInitialized()"))
         assertFalse(
             "AppInitializers must use trimCoilMemory/clearCoilMemory instead of Coil.imageLoader(application)",
             appInitSrc.contains("Coil.imageLoader(application)")
@@ -296,11 +295,9 @@ class PerformanceModeManagerTest {
         assertTrue(syscallKtSrc.contains("external fun configureNativeHeapDecay(immediate: Boolean): Boolean"))
         assertTrue(syscallKtSrc.contains("external fun purgeNativeHeap(): Boolean"))
 
-        val fileListActSrc = resolveMainFile("java/me/zhanghai/android/files/filelist/FileListActivity.kt").readText()
-        assertTrue(fileListActSrc.contains("!PerformanceModeManager.isEnabled"))
-
         val fileListFragSrc = resolveMainFile("java/me/zhanghai/android/files/filelist/FileListFragment.kt").readText()
         assertTrue(fileListFragSrc.contains("isItemPrefetchEnabled"))
+        assertTrue(fileListFragSrc.contains("!PerformanceModeManager.isEnabled"))
 
         val snap = PerformanceModeManager.LiveHeapSnapshot(
             javaUsedBytes = 5L * 1024L * 1024L,

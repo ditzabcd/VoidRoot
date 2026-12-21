@@ -1846,7 +1846,13 @@
     <string name="om_term_new_session_started">Đã bắt đầu phiên mới</string>
     <string name="om_term_process_terminated">Tiến trình đã kết thúc</string>
     <string name="om_termex_installer_error_format">Lỗi khi mở trình cài đặt: %1$s</string>
-    <string name="om_termex_dialog_desc">Tiện ích này cài GNU Bash 5, coreutils, curl, grep, awk, sed, tar và xz để các script shell nâng cao chạy được mà không bị giới hạn của /system/bin/sh trên Android.\n\nAndroid cài nó dưới dạng APK bổ trợ nhỏ (~10 MB), được tạo tự động từ gói Termux chính thức cho CPU của bạn (%1$s). Cũng tương thích với MT Termex.</string>
+    <string name="om_termex_dialog_desc">Cài APK tiện ích đáng tin cậy tương thích với TermEx đã có trên thiết bị này. VoidRoot không tải xuống hoặc tạo gói tiện ích.</string>
+    <string name="om_apps_needs_root">Thao tác này cần quyền root.</string>
+    <string name="om_audit_elf_header">/* BÁO CÁO KIỂM TRA TỆP ELF BIÊN DỊCH C/C++ */</string>
+    <string name="om_audit_elf_syscalls_header_format">/* LỜI GỌI HỆ THỐNG VÀ KÝ HIỆU ĐƯỢC PHÁT HIỆN (%1$d) */</string>
+    <string name="om_audit_proc_queries">Truy vấn /proc</string>
+    <string name="om_dfroot_item_data_caches_title">/data/data/ và bộ nhớ đệm</string>
+    <string name="om_nav_root_subtitle">/ (thư mục gốc hệ thống)</string>
     <string name="om_termex_install_local_format">Cài APK cục bộ (%1$s • %2$s MB)</string>
     <string name="om_termex_download_install">Tải xuống &amp; cài đặt</string>
     <string name="om_termex_pick_apk">Chọn APK</string>

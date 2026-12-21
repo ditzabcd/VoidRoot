@@ -101,7 +101,7 @@ class TerminalHudAndExtraKeysLogicTest {
         assertEquals("~/sdcard", TerminalUiHelper.formatBreadcrumbPath("/storage/emulated/0"))
         assertEquals("~/Music", TerminalUiHelper.formatBreadcrumbPath("/storage/emulated/0/Music"))
         assertEquals("~/sdcard", TerminalUiHelper.formatBreadcrumbPath("/storage/emulated/0/a.sh"))
-        assertEquals("[app]/files", TerminalUiHelper.formatBreadcrumbPath("/data/user/0/com.y.om/files"))
+        assertEquals("[app]/files", TerminalUiHelper.formatBreadcrumbPath("/data/user/0/com.ditz.voidroot/files"))
         assertTrue(TerminalUiHelper.formatBreadcrumbPath(null).isNotBlank())
 
         assertEquals("00:00", TerminalUiHelper.formatElapsedSeconds(0))
