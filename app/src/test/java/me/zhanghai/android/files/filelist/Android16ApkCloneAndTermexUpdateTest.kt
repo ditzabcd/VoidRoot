@@ -5,6 +5,7 @@
 
 package me.zhanghai.android.files.filelist
 
+import com.android.apksig.ApkVerifier
 import com.reandroid.apk.ApkModule
 import com.reandroid.archive.ByteInputSource
 import com.reandroid.arsc.chunk.TableBlock
@@ -21,6 +22,7 @@ import java.io.RandomAccessFile
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.charset.StandardCharsets
+import java.util.zip.ZipFile
 
 class Android16ApkCloneAndTermexUpdateTest {
 
