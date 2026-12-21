@@ -222,7 +222,7 @@ tasks.register('buildOmExtract') {
                 environment "AR_${triple.replace('-', '_')}", new File(bin, 'llvm-ar').path
                 // 16 KB pages (Android 15+ devices that use them).
                 environment "CARGO_TARGET_${envName}_RUSTFLAGS", '-C link-arg=-Wl,-z,max-page-size=16384'
-                commandLine cargo, 'build', '--release', '--locked', '--lib', '--target', triple
+                commandLine cargo, 'build', '--release', '--lib', '--target', triple
             }
             def outDir = omExtractOut.get().dir(abi).asFile
             outDir.mkdirs()
@@ -253,6 +253,7 @@ tasks.configureEach { task ->
 }
 
 dependencies {
+    implementation 'com.github.chrisbanes:PhotoView:2.3.0'
     implementation 'com.github.topjohnwu.libsu:service:5.2.2'
 }
 

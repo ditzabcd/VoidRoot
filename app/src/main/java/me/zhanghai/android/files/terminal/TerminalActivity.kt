@@ -1093,6 +1093,14 @@ class TerminalActivity : AppActivity() {
     private var sessionsDialog: androidx.appcompat.app.AlertDialog? = null
     private var sessionsList: LinearLayout? = null
 
+    private val tabsListener = object : ScriptExecutionManager.SessionListener {
+        override fun onEntryFinished(session: TerminalSession) {
+            runOnUiThread {
+                if (isUiAlive) renderTabs()
+            }
+        }
+    }
+
     /** Refreshes the sessions list when it is open (sessions started, closed or renamed). */
     fun renderTabs() {
         val list = sessionsList ?: return

@@ -19,6 +19,8 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.io.File
+import java.io.FileOutputStream
+import java.util.zip.ZipFile
 import java.util.Locale
 import java8.nio.file.Paths
 import me.zhanghai.android.files.R
