@@ -2670,11 +2670,6 @@
     <string name="om_termex_installer_error_format">Error al iniciar instalador: %1$s</string>
     <string name="om_termex_dialog_desc">Instala un APK de extensión compatible con TermEx de confianza que ya tengas en este dispositivo. VoidRoot no descarga ni crea paquetes de extensión.</string>
     <string name="om_apps_needs_root">Esta acción requiere acceso root.</string>
-    <string name="om_audit_elf_header">/* INFORME DE AUDITORÍA DE BINARIO ELF COMPILADO EN C/C++ */</string>
-    <string name="om_audit_elf_syscalls_header_format">/* LLAMADAS AL SISTEMA Y SÍMBOLOS DETECTADOS (%1$d) */</string>
-    <string name="om_audit_proc_queries">Consultas de /proc</string>
-    <string name="om_dfroot_item_data_caches_title">/data/data/ y cachés</string>
-    <string name="om_nav_root_subtitle">/ (raíz del sistema)</string>
     <string name="om_termex_install_local_format">Instalar APK local (%1$s • %2$s MB)</string>
     <string name="om_termex_download_install">Descargar e instalar</string>
     <string name="om_termex_pick_apk">Elegir APK</string>
