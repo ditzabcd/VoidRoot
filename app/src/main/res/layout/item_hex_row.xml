@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 OpenManager
+  ~ Hex Editor Row Layout: one view that draws offset, hex bytes and ASCII (see HexRowView).
+  -->
+<me.zhanghai.android.files.viewer.hex.HexRowView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/hexRow"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content" />

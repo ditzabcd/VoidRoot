@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2018 Hai Zhang <dreaming.in.code.zh@gmail.com>
+  ~ All Rights Reserved.
+  -->
+
+<merge
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <me.zhanghai.android.files.ui.CoordinatorScrollingFrameLayout
+        android:id="@+id/contentLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ProgressBar
+            android:id="@+id/progress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/directoryProgressBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            android:indeterminate="true"
+            android:visibility="gone"
+            app:indicatorColor="#2196F3"
+            app:trackColor="@android:color/transparent"
+            app:trackThickness="3dp" />
+
+        <LinearLayout
+            android:id="@+id/layoutError"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="24dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/ivErrorIcon"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:src="@drawable/shield_icon_white_24dp"
+                app:tint="?colorError" />
+
+            <TextView
+                android:id="@+id/tvErrorTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:textColor="?android:textColorPrimary"
+                android:gravity="center"
+                tools:text="Acceso denegado" />
+
+            <TextView
+                android:id="@+id/errorText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_horizontal"
+                android:textAppearance="?textAppearanceListItem"
+                android:textSize="13sp"
+                android:textColor="?android:textColorSecondary"
+                tools:text="Se requieren permisos de Superusuario para acceder." />
+
+            <LinearLayout
+                android:id="@+id/layoutErrorButtons"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:orientation="horizontal"
+                android:gravity="center">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnErrorAction"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:text="@string/om_retry_with_root"
+                    android:visibility="gone"
+                    app:icon="@drawable/shield_icon_white_24dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnGrantSafPermission"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:text="@string/action_grant_saf_permission"
+                    android:visibility="gone"
+                    app:icon="@drawable/directory_icon_white_24dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnErrorHome"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:text="@string/action_go_to_home"
+                    app:icon="@drawable/home_icon_white_24dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnErrorBack"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/om_go_back"
+                    app:icon="@drawable/arrow_back_icon_white_24dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/emptyView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:paddingTop="12dp"
+            android:paddingBottom="32dp"
+            android:drawablePadding="8dp"
+            android:gravity="center_horizontal"
+            android:text="@string/file_list_empty"
+            android:textAppearance="?textAppearanceListItem"
+            android:translationZ="1dp"
+            android:visibility="gone"
+            app:drawableTopCompat="@drawable/file_icon_240dp" />
+
+        <androidx.swiperefreshlayout.widget.ThemedSwipeRefreshLayout
+            android:id="@+id/swipeRefreshLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:paddingBottom="@dimen/list_bottom_padding_with_fab"
+                android:clipToPadding="false"
+                android:fitsSystemWindows="true"
+                tools:listitem="@layout/file_item_list" />
+        </androidx.swiperefreshlayout.widget.ThemedSwipeRefreshLayout>
+    </me.zhanghai.android.files.ui.CoordinatorScrollingFrameLayout>
+</merge>

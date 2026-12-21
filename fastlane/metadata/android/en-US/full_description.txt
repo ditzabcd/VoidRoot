@@ -1,0 +1,15 @@
+<b>VoidRoot</b> is an independent GPL-3.0 Android file manager and local toolkit.
+
+• Browse local storage, removable volumes, and document-tree locations
+• Manage files and archives; edit text; compare files and calculate checksums
+• Inspect and install APK files using Android's system installer
+• Use a local terminal, with optional root access through libsu
+• Root support for KernelSU, KernelSU Next, Magisk, and APatch (authorization is requested from the root manager)
+• Install a TermEx-compatible shell extension from an APK already on your device
+• AMOLED-black appearance; release builds target arm64-v8a
+
+VoidRoot does not include remote storage, remote terminal connections, servers,
+an in-app updater, telemetry, or advertising. Ordinary local file operations do
+not require root. Privileged operations require explicit root authorization.
+
+Source code (GPL-3.0): https://github.com/ditzabcd/VoidRoot

@@ -1,0 +1,743 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2018 Hai Zhang <dreaming.in.code.zh@gmail.com>
+  ~ All Rights Reserved.
+  -->
+
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- SUPERUSER & PRIVILEGE STATUS FLAG -->
+    <me.zhanghai.android.files.settings.SuperuserStatusPreference
+        android:key="key_superuser_status"
+        app:iconSpaceReserved="false" />
+
+    <!-- 1. STARTUP / INICIO -->
+    <PreferenceCategory
+        android:key="key_category_startup"
+        android:title="@string/settings_category_startup_title"
+        android:summary="@string/settings_category_startup_summary"
+        app:layout="@layout/preference_category_mp"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_request_root_permission"
+            android:title="@string/settings_request_root_permission_title"
+            android:summary="@string/settings_request_root_permission_summary"
+            android:defaultValue="@bool/pref_default_value_request_root_permission"
+            app:iconSpaceReserved="true" />
+
+        <EditTextPreference
+            android:key="@string/pref_key_customize_su_command"
+            android:title="@string/settings_customize_su_command_title"
+            android:summary="@string/settings_customize_su_command_summary"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="true" />
+
+        <me.zhanghai.android.files.settings.DefaultDirectoryPreference
+            android:key="@string/pref_key_file_list_default_directory"
+            android:title="@string/settings_startup_path_left_title"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="true" />
+
+        <me.zhanghai.android.files.settings.RightWindowDefaultDirectoryPreference
+            android:key="@string/pref_key_file_list_default_directory_right"
+            android:title="@string/settings_startup_path_right_title"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="true" />
+
+        <me.zhanghai.android.files.settings.IconMenuPreference
+            android:key="@string/pref_key_auto_start_services"
+            android:title="@string/settings_auto_start_services_title"
+            android:defaultValue="@string/pref_default_value_auto_start_services"
+            android:entries="@array/settings_auto_start_services_entries"
+            android:entryValues="@array/pref_entry_values_auto_start_services"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="true" />
+
+        <me.zhanghai.android.files.settings.RootStrategyPreference
+            android:key="@string/pref_key_root_strategy"
+            android:title="@string/settings_root_strategy_title"
+            android:defaultValue="@string/pref_default_value_root_strategy"
+            android:entries="@array/settings_root_strategy_entries"
+            android:entryValues="@array/pref_entry_values_root_strategy"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="true" />
+    </PreferenceCategory>
+
+    <!-- DEAD MAN / HOMBRE MUERTO (ROOT EXCLUSIVE) -->
+    <PreferenceCategory
+        android:key="@string/pref_key_category_dead_man"
+        android:title="@string/settings_category_dead_man_title"
+        android:summary="@string/settings_category_dead_man_summary"
+        app:layout="@layout/preference_category_mp"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_dead_man_dfroot_protection"
+            android:title="@string/settings_dead_man_dfroot_protection_title"
+            android:summary="@string/settings_dead_man_dfroot_protection_summary"
+            android:defaultValue="@bool/pref_default_value_dead_man_dfroot_protection"
+            app:iconSpaceReserved="true" />
+
+        <Preference
+            android:key="@string/pref_key_dead_man_dfroot_protected_files"
+            android:title="@string/settings_dead_man_protected_files_title"
+            android:summary="@string/settings_dead_man_protected_files_summary"
+            android:icon="@drawable/ic_root_dfroot"
+            app:iconSpaceReserved="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_dead_man_root_protection"
+            android:title="@string/settings_dead_man_root_protection_title"
+            android:summary="@string/settings_dead_man_root_protection_summary"
+            android:defaultValue="@bool/pref_default_value_dead_man_root_protection"
+            android:icon="@drawable/ic_dead_man_skull"
+            app:iconSpaceReserved="true" />
+
+        <Preference
+            android:key="@string/pref_key_dead_man_root_rules"
+            android:title="@string/settings_dead_man_root_rules_title"
+            android:summary="@string/settings_dead_man_root_rules_summary"
+            android:icon="@drawable/ic_dead_man_skull"
+            app:iconSpaceReserved="true" />
+    </PreferenceCategory>
+
+    <!-- 2. APPEARANCE / APARIENCIA -->
+    <PreferenceCategory
+        android:key="key_category_appearance"
+        android:title="@string/settings_category_appearance_title"
+        android:summary="@string/settings_category_appearance_summary"
+        app:layout="@layout/preference_category_mp"
+        app:iconSpaceReserved="false">
+
+        <me.zhanghai.android.files.settings.AppearancePerformanceHubPreference
+            android:key="key_appearance_performance_hub"
+            app:iconSpaceReserved="false" />
+
+        <me.zhanghai.android.files.settings.IconMenuPreference
+            android:key="@string/pref_key_night_mode"
+            android:title="@string/settings_night_mode_title"
+            android:defaultValue="@string/pref_default_value_night_mode"
+            android:entries="@array/settings_night_mode_entries"
+            android:entryValues="@array/pref_entry_values_night_mode"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_black_night_mode"
+            android:title="@string/settings_black_night_mode"
+            android:summary="@string/settings_black_night_mode_summary"
+            android:defaultValue="@bool/pref_default_value_black_night_mode"
+            app:iconSpaceReserved="true" />
+
+        <me.zhanghai.android.files.theme.custom.ThemeColorPreference
+            android:key="@string/pref_key_theme_color"
+            android:title="@string/settings_theme_color_title"
+            android:defaultValue="@string/pref_default_value_theme_color"
+            android:summary="@string/settings_theme_color_summary"
+            app:iconSpaceReserved="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_material_design_3"
+            android:title="@string/settings_material_design_3_title"
+            android:defaultValue="@bool/pref_default_value_material_design_3"
+            android:disableDependentsState="true"
+            app:iconSpaceReserved="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_single_panel"
+            android:title="@string/settings_single_panel_title"
+            android:summary="@string/settings_single_panel_summary"
+            android:defaultValue="@bool/pref_default_value_single_panel"
+            app:iconSpaceReserved="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_panel_resize_handle"
+            android:title="@string/settings_panel_resize_handle_title"
+            android:summary="@string/settings_panel_resize_handle_summary"
+            android:defaultValue="@bool/pref_default_value_panel_resize_handle"
+            app:iconSpaceReserved="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_active_panel_line"
+            android:title="@string/settings_active_panel_line_title"
+            android:summary="@string/settings_active_panel_line_summary"
+            android:defaultValue="@bool/pref_default_value_active_panel_line"
+            app:iconSpaceReserved="true" />
+
+        <me.zhanghai.android.files.settings.IconMenuPreference
+            android:key="@string/pref_key_dual_panel_contrast"
+            android:title="@string/settings_dual_panel_contrast_title"
+            android:defaultValue="@string/pref_default_value_dual_panel_contrast"
+            android:entries="@array/settings_dual_panel_contrast_entries"
+            android:entryValues="@array/pref_entry_values_dual_panel_contrast"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="true" />
+
+        <me.zhanghai.android.files.settings.IconMenuPreference
+            android:key="@string/pref_key_file_icon_style"
+            android:title="@string/settings_file_icon_style_title"
+            android:defaultValue="@string/pref_default_value_file_icon_style"
+            android:entries="@array/settings_file_icon_style_entries"
+            android:entryValues="@array/pref_entry_values_file_icon_style"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="true" />
+
+        <me.zhanghai.android.files.settings.IconMenuPreference
+            android:key="@string/pref_key_ui_icon_style"
+            android:title="@string/settings_ui_icon_style_title"
+            android:defaultValue="@string/pref_default_value_ui_icon_style"
+            android:entries="@array/settings_ui_icon_style_entries"
+            android:entryValues="@array/pref_entry_values_ui_icon_style"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="true" />
+
+        <Preference
+            android:key="key_custom_background"
+            android:title="@string/settings_custom_background_title"
+            android:summary="@string/settings_custom_background_summary_default"
+            app:iconSpaceReserved="true" />
+
+        <SeekBarPreference
+            android:key="key_custom_background_dim"
+            android:title="@string/settings_custom_background_dim_title"
+            android:defaultValue="35"
+            android:max="90"
+            app:min="0"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="false"
+            app:isPreferenceVisible="false"
+            app:iconSpaceReserved="true" />
+
+        <SeekBarPreference
+            android:key="key_custom_background_blur"
+            android:title="@string/settings_custom_background_blur_title"
+            android:defaultValue="0"
+            android:max="25"
+            app:min="0"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="false"
+            app:isPreferenceVisible="false"
+            app:iconSpaceReserved="true" />
+
+        <Preference
+            android:key="key_custom_background_restore"
+            android:title="@string/settings_custom_background_restore_title"
+            app:isPreferenceVisible="false"
+            app:iconSpaceReserved="true" />
+
+        <me.zhanghai.android.files.settings.IconMenuPreference
+            android:key="@string/pref_key_launcher_icon"
+            android:title="@string/settings_launcher_icon_title"
+            android:defaultValue="@string/pref_default_value_launcher_icon"
+            android:entries="@array/settings_launcher_icon_entries"
+            android:entryValues="@array/pref_entry_values_launcher_icon"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="true" />
+    </PreferenceCategory>
+
+    <!-- 2B. VISUAL PERFORMANCE & THUMBNAILS -->
+    <PreferenceCategory
+        android:key="key_category_visual_performance"
+        android:title="@string/settings_category_visual_performance_title"
+        android:summary="@string/settings_category_visual_performance_summary"
+        app:layout="@layout/preference_category_mp"
+        app:iconSpaceReserved="false">
+
+        <me.zhanghai.android.files.settings.IconMenuPreference
+            android:key="@string/pref_key_thumbnail_load_mode"
+            android:title="@string/settings_thumbnail_load_mode_title"
+            android:defaultValue="@string/pref_default_value_thumbnail_load_mode"
+            android:entries="@array/settings_thumbnail_load_mode_entries"
+            android:entryValues="@array/pref_entry_values_thumbnail_load_mode"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_visual_performance_mode"
+            android:title="@string/settings_visual_performance_mode_title"
+            android:summary="@string/settings_visual_performance_mode_summary"
+            android:defaultValue="@bool/pref_default_value_visual_performance_mode"
+            app:iconSpaceReserved="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_file_list_animation"
+            android:title="@string/settings_file_list_animation_title"
+            android:defaultValue="@bool/pref_default_value_file_list_animation"
+            app:iconSpaceReserved="true" />
+
+        <me.zhanghai.android.files.settings.IconMenuPreference
+            android:key="@string/pref_key_file_list_size"
+            android:title="@string/settings_file_list_size_title"
+            android:defaultValue="@string/pref_default_value_file_list_size"
+            android:entries="@array/settings_file_list_size_entries"
+            android:entryValues="@array/pref_entry_values_file_list_size"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_file_list_dividers"
+            android:title="@string/settings_file_list_dividers_title"
+            android:summary="@string/settings_file_list_dividers_summary"
+            android:defaultValue="@bool/pref_default_value_file_list_dividers"
+            app:iconSpaceReserved="true" />
+
+        <Preference
+            android:key="@string/pref_key_bottom_bar_long_press"
+            android:title="@string/om_long_press_title"
+            android:summary="@string/om_long_press_summary"
+            app:iconSpaceReserved="true" />
+
+        <me.zhanghai.android.files.settings.IconMenuPreference
+            android:key="@string/pref_key_max_lines_file_name"
+            android:title="@string/settings_max_lines_file_name_title"
+            android:defaultValue="@string/pref_default_value_max_lines_file_name"
+            android:entries="@array/settings_max_lines_file_name_entries"
+            android:entryValues="@array/pref_entry_values_max_lines_file_name"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="true" />
+
+        <me.zhanghai.android.files.settings.IconMenuPreference
+            android:key="@string/pref_key_file_name_ellipsize"
+            android:title="@string/settings_file_name_ellipsize_title"
+            android:defaultValue="@string/pref_default_value_file_name_ellipsize"
+            android:entries="@array/settings_file_name_ellipsize_entries"
+            android:entryValues="@array/pref_entry_values_file_name_ellipsize"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="true" />
+
+        <me.zhanghai.android.files.settings.IconMenuPreference
+            android:key="@string/pref_key_file_list_time_preference"
+            android:title="@string/settings_file_list_time_preference_title"
+            android:defaultValue="@string/pref_default_value_file_list_time_preference"
+            android:entries="@array/settings_file_list_time_preference_entries"
+            android:entryValues="@array/pref_entry_values_file_list_time_preference"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="true" />
+
+        <me.zhanghai.android.files.settings.IconMenuPreference
+            android:key="@string/pref_key_date_time_format"
+            android:title="@string/settings_date_time_format_title"
+            android:defaultValue="@string/pref_default_value_date_time_format"
+            android:entries="@array/settings_date_time_format_entries"
+            android:entryValues="@array/pref_entry_values_date_time_format"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_disable_permission_in_file_list"
+            android:title="@string/settings_disable_permission_in_file_list_title"
+            android:summary="@string/settings_disable_permission_in_file_list_summary"
+            android:defaultValue="@bool/pref_default_value_disable_permission_in_file_list"
+            app:iconSpaceReserved="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_file_list_show_hidden_files"
+            android:title="@string/settings_show_hidden_files_title"
+            android:summary="@string/settings_show_hidden_files_summary"
+            android:defaultValue="@bool/pref_default_value_file_list_show_hidden_files"
+            app:iconSpaceReserved="true" />
+    </PreferenceCategory>
+
+    <!-- 3. GENERAL -->
+    <PreferenceCategory
+        android:key="key_category_general"
+        android:title="@string/settings_category_general_title"
+        android:summary="@string/settings_category_general_summary"
+        app:layout="@layout/preference_category_mp"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_open_files_externally"
+            android:title="@string/settings_open_files_externally_title"
+            android:summary="@string/settings_open_files_externally_summary"
+            android:defaultValue="@bool/pref_default_value_open_files_externally"
+            app:iconSpaceReserved="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_generate_backup_file"
+            android:title="@string/settings_generate_backup_file_title"
+            android:summary="@string/settings_generate_backup_file_summary"
+            android:defaultValue="@bool/pref_default_value_generate_backup_file"
+            app:iconSpaceReserved="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_preserve_file_time"
+            android:title="@string/settings_preserve_file_time_title"
+            android:summary="@string/settings_preserve_file_time_summary"
+            android:defaultValue="@bool/pref_default_value_preserve_file_time"
+            app:iconSpaceReserved="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_enable_input_box_favorites"
+            android:title="@string/settings_enable_input_box_favorites_title"
+            android:summary="@string/settings_enable_input_box_favorites_summary"
+            android:defaultValue="@bool/pref_default_value_enable_input_box_favorites"
+            app:iconSpaceReserved="true" />
+
+        <Preference
+            android:key="@string/pref_key_sort_file_menu"
+            android:title="@string/settings_sort_file_menu_title"
+            android:summary="@string/settings_sort_file_menu_summary"
+            app:iconSpaceReserved="true" />
+
+        <me.zhanghai.android.files.settings.StoragesPreference
+            android:title="@string/settings_storages_title"
+            android:summary="@string/settings_storages_summary_empty"
+            app:iconSpaceReserved="true" />
+
+        <me.zhanghai.android.files.settings.StandardDirectoriesPreference
+            android:title="@string/settings_standard_directories_title"
+            android:summary="@string/settings_standard_directories_summary_empty"
+            app:iconSpaceReserved="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_native_extract"
+            android:title="@string/settings_native_extract_title"
+            android:summary="@string/settings_native_extract_summary"
+            android:defaultValue="@bool/pref_default_value_native_extract"
+            app:iconSpaceReserved="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_native_extract_root"
+            android:title="@string/settings_native_extract_root_title"
+            android:summary="@string/settings_native_extract_root_summary"
+            android:defaultValue="@bool/pref_default_value_native_extract_root"
+            android:dependency="@string/pref_key_native_extract"
+            app:iconSpaceReserved="true" />
+
+        <me.zhanghai.android.files.settings.CharsetPreference
+            android:key="@string/pref_key_archive_file_name_encoding"
+            android:title="@string/settings_archive_file_name_encoding_title"
+            android:defaultValue="@string/pref_default_value_archive_file_name_encoding"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="true" />
+
+        <EditTextPreference
+            android:key="@string/pref_key_custom_openmanager_dir"
+            android:title="@string/settings_custom_openmanager_dir_title"
+            android:summary="@string/settings_custom_openmanager_dir_summary"
+            android:defaultValue="@string/pref_default_value_custom_openmanager_dir"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="true" />
+    </PreferenceCategory>
+
+    <!-- TEXT EDITOR / EDITOR DE TEXTO -->
+    <PreferenceCategory
+        android:key="key_category_text_editor"
+        android:title="@string/settings_category_text_editor_title"
+        android:summary="@string/settings_category_text_editor_summary"
+        app:layout="@layout/preference_category_mp"
+        app:iconSpaceReserved="false">
+
+        <Preference
+            android:key="@string/pref_key_editor_selection_menu"
+            android:title="@string/settings_editor_selection_menu_title"
+            app:iconSpaceReserved="true" />
+
+        <Preference
+            android:key="@string/pref_key_editor_part_size"
+            android:title="@string/om_text_editor_part_size"
+            app:iconSpaceReserved="true" />
+    </PreferenceCategory>
+
+    <!-- VIBRATION / VIBRACIÓN -->
+    <PreferenceCategory
+        android:key="key_category_vibration"
+        android:title="@string/settings_category_vibration_title"
+        android:summary="@string/settings_category_vibration_summary"
+        app:layout="@layout/preference_category_mp"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_vibrate_on_touch"
+            android:title="@string/settings_vibrate_on_touch_title"
+            android:summary="@string/settings_vibrate_on_touch_summary"
+            android:defaultValue="@bool/pref_default_value_vibrate_on_touch"
+            app:iconSpaceReserved="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_vibrate_on_job_finished"
+            android:title="@string/settings_vibrate_on_job_finished_title"
+            android:summary="@string/settings_vibrate_on_job_finished_summary"
+            android:defaultValue="@bool/pref_default_value_vibrate_on_job_finished"
+            app:iconSpaceReserved="true" />
+    </PreferenceCategory>
+
+    <!-- 4. RECYCLE BIN / PAPELERA DE RECICLAJE -->
+    <PreferenceCategory
+        android:key="key_category_recycle_bin"
+        android:title="@string/settings_category_recycle_bin_title"
+        android:summary="@string/settings_category_recycle_bin_summary"
+        app:layout="@layout/preference_category_mp"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_move_to_recycle_bin_on_delete"
+            android:title="@string/settings_move_to_recycle_bin_on_delete_title"
+            android:summary="@string/settings_move_to_recycle_bin_on_delete_summary"
+            android:defaultValue="@bool/pref_default_value_move_to_recycle_bin_on_delete"
+            app:iconSpaceReserved="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_move_to_recycle_bin_default"
+            android:title="@string/settings_move_to_recycle_bin_default_title"
+            android:summary="@string/settings_move_to_recycle_bin_default_summary"
+            android:defaultValue="@bool/pref_default_value_move_to_recycle_bin_default"
+            app:dependency="@string/pref_key_move_to_recycle_bin_on_delete"
+            app:iconSpaceReserved="true" />
+
+        <me.zhanghai.android.files.settings.IconMenuPreference
+            android:key="@string/pref_key_auto_clean_recycle_bin"
+            android:title="@string/settings_auto_clean_recycle_bin_title"
+            android:defaultValue="@string/pref_default_value_auto_clean_recycle_bin"
+            android:entries="@array/settings_auto_clean_recycle_bin_entries"
+            android:entryValues="@array/pref_entry_values_auto_clean_recycle_bin"
+            app:dependency="@string/pref_key_move_to_recycle_bin_on_delete"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_show_deletion_warning"
+            android:title="@string/settings_show_deletion_warning_title"
+            android:summary="@string/settings_show_deletion_warning_summary"
+            android:defaultValue="@bool/pref_default_value_show_deletion_warning"
+            app:iconSpaceReserved="true" />
+    </PreferenceCategory>
+
+    <!-- 5. INSTALLATION / INSTALACIÓN -->
+    <PreferenceCategory
+        android:key="key_category_installation"
+        android:title="@string/settings_category_installation_title"
+        android:summary="@string/settings_category_installation_summary"
+        app:layout="@layout/preference_category_mp"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_apk_installation_verification"
+            android:title="@string/settings_apk_installation_verification_title"
+            android:summary="@string/settings_apk_installation_verification_summary"
+            android:defaultValue="@bool/pref_default_value_apk_installation_verification"
+            app:iconSpaceReserved="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_apk_prevents_deletion"
+            android:title="@string/settings_apk_prevents_deletion_title"
+            android:summary="@string/settings_apk_prevents_deletion_summary"
+            android:defaultValue="@bool/pref_default_value_apk_prevents_deletion"
+            app:iconSpaceReserved="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_double_confirmation_apk"
+            android:title="@string/settings_double_confirmation_apk_title"
+            android:summary="@string/settings_double_confirmation_apk_summary"
+            android:defaultValue="@bool/pref_default_value_double_confirmation_apk"
+            app:iconSpaceReserved="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_use_root_install"
+            android:title="@string/settings_use_root_install_title"
+            android:summary="@string/settings_use_root_install_summary"
+            android:defaultValue="@bool/pref_default_value_use_root_install"
+            app:iconSpaceReserved="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_install_as_play"
+            android:title="@string/settings_install_as_play_title"
+            android:summary="@string/settings_install_as_play_summary"
+            android:defaultValue="@bool/pref_default_value_install_as_play"
+            app:iconSpaceReserved="true" />
+
+        <EditTextPreference
+            android:key="@string/pref_key_installer_package"
+            android:title="@string/settings_installer_package_title"
+            android:dialogMessage="@string/settings_installer_package_message"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="true" />
+
+        <EditTextPreference
+            android:key="@string/pref_key_apk_extract_dir"
+            android:title="@string/settings_apk_extract_dir_title"
+            android:dialogMessage="@string/settings_apk_extract_dir_message"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="true" />
+
+        <me.zhanghai.android.files.settings.IconMenuPreference
+            android:key="@string/pref_key_open_apk_default_action"
+            android:title="@string/settings_open_apk_default_action_title"
+            android:defaultValue="@string/pref_default_value_open_apk_default_action"
+            android:entries="@array/settings_open_apk_default_action_entries"
+            android:entryValues="@array/pref_entry_values_open_apk_default_action"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="true" />
+
+        <Preference
+            android:key="@string/pref_key_installation_priority_description"
+            android:title="@string/settings_installation_priority_title"
+            android:summary="@string/settings_installation_priority_summary"
+            app:iconSpaceReserved="true" />
+    </PreferenceCategory>
+
+    <!-- 6. BOOKMARKS & BOTTOM BAR / MARCADORES Y BARRA INFERIOR -->
+    <PreferenceCategory
+        android:key="key_category_bookmarks"
+        android:title="@string/settings_category_bookmarks_title"
+        android:summary="@string/settings_category_bookmarks_summary"
+        app:layout="@layout/preference_category_mp"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_show_bookmarks_sidebar"
+            android:title="@string/settings_show_bookmarks_sidebar_title"
+            android:summary="@string/settings_show_bookmarks_sidebar_summary"
+            android:defaultValue="@bool/pref_default_value_show_bookmarks_sidebar"
+            app:iconSpaceReserved="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_add_bookmarks_top"
+            android:title="@string/settings_add_bookmarks_top_title"
+            android:summary="@string/settings_add_bookmarks_top_summary"
+            android:defaultValue="@bool/pref_default_value_add_bookmarks_top"
+            app:iconSpaceReserved="true" />
+
+        <me.zhanghai.android.files.settings.BookmarkDirectoriesPreference
+            android:title="@string/settings_bookmark_directories_title"
+            android:summary="@string/settings_bookmark_directories_summary_empty"
+            app:iconSpaceReserved="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_bookmark_swipe_aware"
+            android:title="@string/settings_bookmark_swipe_aware_title"
+            android:summary="@string/settings_bookmark_swipe_aware_summary"
+            android:defaultValue="@bool/pref_default_value_bookmark_swipe_aware"
+            app:iconSpaceReserved="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_add_bottom_margin"
+            android:title="@string/settings_add_bottom_margin_title"
+            android:summary="@string/settings_add_bottom_margin_summary"
+            android:defaultValue="@bool/pref_default_value_add_bottom_margin"
+            app:iconSpaceReserved="true" />
+
+        <me.zhanghai.android.files.settings.IconMenuPreference
+            android:key="@string/pref_key_bottom_margin_size"
+            android:title="@string/settings_bottom_margin_size_title"
+            android:defaultValue="@string/pref_default_value_bottom_margin_size"
+            android:entries="@array/settings_bottom_margin_size_entries"
+            android:entryValues="@array/pref_entry_values_bottom_margin_size"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="true" />
+    </PreferenceCategory>
+
+    <!-- 7. EXTERNAL STORAGE / ALMACENAMIENTO EXTERNO -->
+    <PreferenceCategory
+        android:key="key_category_external_storage"
+        android:title="@string/settings_category_external_storage_title"
+        android:summary="@string/settings_category_external_storage_summary"
+        app:layout="@layout/preference_category_mp"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_load_thumbnails_external"
+            android:title="@string/settings_load_thumbnails_external_title"
+            android:summary="@string/settings_load_thumbnails_external_summary"
+            android:defaultValue="@bool/pref_default_value_load_thumbnails_external"
+            app:iconSpaceReserved="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_optimize_external_transfer"
+            android:title="@string/settings_optimize_external_transfer_title"
+            android:summary="@string/settings_optimize_external_transfer_summary"
+            android:defaultValue="@bool/pref_default_value_optimize_external_transfer"
+            app:iconSpaceReserved="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_show_pdf_thumbnail_pre_28"
+            android:title="@string/settings_show_pdf_thumbnail_pre_28_title"
+            android:defaultValue="@bool/pref_default_value_show_pdf_thumbnail_pre_28"
+            android:summary="@string/settings_show_pdf_thumbnail_pre_28_summary"
+            app:isPreferenceVisible="@bool/pref_visible_show_pdf_thumbnail_pre_28"
+            app:iconSpaceReserved="true" />
+    </PreferenceCategory>
+
+    <!-- 9. CLOUD BACKUP / COPIA DE SEGURIDAD EN LA NUBE -->
+    <PreferenceCategory
+        android:key="key_category_cloud_backup"
+        android:title="@string/settings_category_cloud_backup_title"
+        android:summary="@string/settings_category_cloud_backup_summary"
+        app:layout="@layout/preference_category_mp"
+        app:iconSpaceReserved="false">
+
+        <Preference
+            android:key="@string/pref_key_cloud_backup"
+            android:title="@string/settings_cloud_backup_title"
+            android:summary="@string/settings_cloud_backup_summary"
+            app:iconSpaceReserved="true" />
+
+        <Preference
+            android:key="@string/pref_key_cloud_restore"
+            android:title="@string/settings_cloud_restore_title"
+            android:summary="@string/settings_cloud_restore_summary"
+            app:iconSpaceReserved="true" />
+    </PreferenceCategory>
+
+    <!-- 10. OTHER / OTROS -->
+    <PreferenceCategory
+        android:key="key_category_other"
+        android:title="@string/settings_category_other_title"
+        android:summary="@string/settings_category_other_summary"
+        app:layout="@layout/preference_category_mp"
+        app:iconSpaceReserved="false">
+
+        <me.zhanghai.android.files.settings.LocalePreference
+            android:key="@string/pref_key_locale"
+            android:title="@string/settings_locale_title"
+            app:iconSpaceReserved="true" />
+
+        <Preference
+            android:key="@string/pref_key_view_error_logs"
+            android:title="@string/settings_view_error_logs_title"
+            android:summary="@string/settings_view_error_logs_summary"
+            app:iconSpaceReserved="true" />
+
+        <Preference
+            android:key="key_telegram_channel"
+            android:title="@string/about_telegram_title"
+            android:summary="@string/about_telegram_summary"
+            app:iconSpaceReserved="true">
+            <intent
+                android:action="android.intent.action.VIEW"
+                android:data="https://t.me/yOpenManager" />
+        </Preference>
+
+        <Preference
+            android:key="@string/pref_key_acknowledgement"
+            android:title="@string/settings_acknowledgement_title"
+            android:summary="@string/settings_acknowledgement_summary"
+            app:iconSpaceReserved="true" />
+
+        <Preference
+            android:key="@string/pref_key_about_settings"
+            android:title="@string/about_title"
+            android:summary="VoidRoot"
+            app:iconSpaceReserved="true" />
+
+        <Preference
+            android:key="@string/pref_key_user_agreement"
+            android:title="@string/settings_user_agreement_title"
+            android:summary="@string/settings_user_agreement_summary"
+            app:iconSpaceReserved="true" />
+    </PreferenceCategory>
+
+    <Preference
+        android:key="key_search_empty_state"
+        android:title="@string/settings_search_no_results_title"
+        android:summary="@string/settings_search_no_results_summary"
+        android:selectable="false"
+        app:isPreferenceVisible="false"
+        app:iconSpaceReserved="false" />
+
+</PreferenceScreen>

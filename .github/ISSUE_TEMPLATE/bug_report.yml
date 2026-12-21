@@ -1,0 +1,52 @@
+name: 🐛 Bug report / Reporte de fallo
+description: Something in VoidRoot does not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Include the steps, app version, Android version, and relevant logs.
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: What happens?
+      description: What you see and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Steps
+      placeholder: |
+        1. Open...
+        2. Tap...
+        3. The error appears
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: VoidRoot version
+      description: Settings → About.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: dispositivo
+    attributes:
+      label: Phone and Android version
+      placeholder: Xiaomi 13, Android 15 (HyperOS 2)
+    validations:
+      required: true
+  - type: dropdown
+    id: root
+    attributes:
+      label: Access mode
+      options: ["No root", "Magisk", "KernelSU", "APatch", "Other"]
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error log, screenshots, or relevant file
+      description: Attach relevant logs or a screen recording. Do not attach private files.

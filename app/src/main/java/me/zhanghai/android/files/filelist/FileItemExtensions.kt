@@ -1,0 +1,201 @@
+/*
+ * Copyright (c) 2018 Hai Zhang <dreaming.in.code.zh@gmail.com>
+ * All Rights Reserved.
+ */
+
+package me.zhanghai.android.files.filelist
+
+import android.content.Context
+import android.os.Build
+import java8.nio.file.Path
+import java8.nio.file.attribute.BasicFileAttributes
+import java8.nio.file.attribute.FileTime
+import me.zhanghai.android.files.file.FileItem
+import me.zhanghai.android.files.file.MimeType
+import me.zhanghai.android.files.file.getBrokenSymbolicLinkName
+import me.zhanghai.android.files.file.getName
+import me.zhanghai.android.files.file.isApk
+import me.zhanghai.android.files.file.isImage
+import me.zhanghai.android.files.file.isMedia
+import me.zhanghai.android.files.file.isPdf
+import me.zhanghai.android.files.provider.archive.isArchivePath
+import me.zhanghai.android.files.provider.archive.createArchiveRootPath
+import me.zhanghai.android.files.provider.document.documentSupportsThumbnail
+import me.zhanghai.android.files.provider.document.isDocumentPath
+import me.zhanghai.android.files.provider.linux.isLinuxPath
+import me.zhanghai.android.files.settings.Settings
+import me.zhanghai.android.files.util.asFileName
+import me.zhanghai.android.files.util.isGetPackageArchiveInfoCompatible
+import me.zhanghai.android.files.util.isMediaMetadataRetrieverCompatible
+import me.zhanghai.android.files.util.valueCompat
+import java.text.CollationKey
+import java.text.Collator
+import android.os.Parcelable
+import kotlinx.parcelize.Parcelize
+import me.zhanghai.android.files.provider.common.AbstractBasicFileAttributes
+import me.zhanghai.android.files.provider.common.BasicFileType
+
+val FileItem.name: String
+    get() = path.name
+
+val FileItem.baseName: String
+    get() = if (attributes.isDirectory) name else name.asFileName().baseName
+
+val FileItem.extension: String
+    get() = if (attributes.isDirectory) "" else name.asFileName().extensions
+
+fun FileItem.getMimeTypeName(context: Context): String {
+        if (attributesNoFollowLinks.isSymbolicLink && isSymbolicLinkBroken) {
+            return MimeType.getBrokenSymbolicLinkName(context)
+        }
+        return mimeType.getName(extension, context)
+    }
+
+val FileItem.isArchiveFile: Boolean
+    get() = path.isArchiveFile(mimeType)
+
+/** An MDict dictionary (.mdx/.mdd): not browsable, but "Extract" unpacks it (om-extract). */
+val FileItem.isMdictFile: Boolean
+    get() = !attributes.isDirectory && !path.isArchivePath &&
+        me.zhanghai.android.files.filejob.NativeExtractor.isMdictName(name)
+
+/** Files the Extract action handles: archives and MDict dictionaries. */
+val FileItem.isExtractable: Boolean
+    get() = isArchiveFile || isMdictFile
+
+val FileItem.isInsideRecycleBin: Boolean
+    get() = path.isInsideRecycleBin
+
+val FileItem.isListable: Boolean
+    get() = attributes.isDirectory || isArchiveFile
+
+val FileItem.listablePath: Path
+    get() = if (isArchiveFile) path.createArchiveRootPath() else path
+
+// @see PathAttributesFetcher.fetch
+val FileItem.supportsThumbnail: Boolean
+    get() {
+        if (path.isDocumentPath && attributes.documentSupportsThumbnail) {
+            return true
+        }
+        if (path.isRemotePath) {
+            // SAF providers can represent cloud documents. Only use their supplied thumbnail.
+            return false
+        }
+        return when {
+            mimeType.isApk && path.isGetPackageArchiveInfoCompatible -> true
+            mimeType.isImage -> true
+            mimeType.isMedia && path.isMediaMetadataRetrieverCompatible -> true
+            mimeType.isPdf && (path.isLinuxPath || path.isDocumentPath) ->
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
+                    || Settings.SHOW_PDF_THUMBNAIL_PRE_28.valueCompat
+            else -> false
+        }
+    }
+
+// @see android.content.pm.parsing.ApkLiteParseUtils.parsePackageSplitNames
+// @see android.content.pm.parsing.ParsingPackageUtils.validateName
+// @see com.android.server.pm.PackageManagerService.getNextCodePath
+private const val PACKAGE_NAME_COMPONENT_PATTERN = "[A-Za-z][0-9A-Z_a-z]*"
+private const val PACKAGE_NAME_PATTERN =
+    "$PACKAGE_NAME_COMPONENT_PATTERN(?:\\.$PACKAGE_NAME_COMPONENT_PATTERN)+"
+private const val BASE64_URL_SAFE_CHARACTER_CLASS = "[0-9A-Za-z\\-_]"
+private const val BASE64_URL_SAFE_PATTERN = ("(?:$BASE64_URL_SAFE_CHARACTER_CLASS{4})*"
+    + "(?:$BASE64_URL_SAFE_CHARACTER_CLASS{3}=|$BASE64_URL_SAFE_CHARACTER_CLASS{2}==)?")
+private val APP_DIRECTORY_REGEX =
+    Regex("($PACKAGE_NAME_PATTERN)(?:-$BASE64_URL_SAFE_PATTERN)?")
+
+val FileItem.appDirectoryPackageName: String?
+    get() {
+        if (!attributes.isDirectory) {
+            return null
+        }
+        val fileName = name
+        if (fileName.indexOf('.') <= 0) {
+            return null
+        }
+        return APP_DIRECTORY_REGEX.matchEntire(fileName)?.groupValues?.get(1)
+    }
+
+fun FileItem.createDummyArchiveRoot(): FileItem =
+    FileItem(
+        path.createArchiveRootPath(), DummyCollationKey(), DummyArchiveRootBasicFileAttributes(),
+        null, null, false, MimeType.DIRECTORY
+    )
+
+// Dummy collation key only to be added to the selection set, which may be used to determine file
+// type when confirming deletion.
+private class DummyCollationKey : CollationKey("") {
+    override fun compareTo(other: CollationKey?): Int {
+        throw UnsupportedOperationException()
+    }
+
+    override fun toByteArray(): ByteArray {
+        throw UnsupportedOperationException()
+    }
+}
+
+// Dummy attributes only to be added to the selection set, which may be used to determine file
+// type when confirming deletion.
+private class DummyArchiveRootBasicFileAttributes : BasicFileAttributes {
+    override fun lastModifiedTime(): FileTime {
+        throw UnsupportedOperationException()
+    }
+
+    override fun lastAccessTime(): FileTime {
+        throw UnsupportedOperationException()
+    }
+
+    override fun creationTime(): FileTime {
+        throw UnsupportedOperationException()
+    }
+
+    override fun isRegularFile(): Boolean = false
+
+    override fun isDirectory(): Boolean = true
+
+    override fun isSymbolicLink(): Boolean = false
+
+    override fun isOther(): Boolean = false
+
+    override fun size(): Long {
+        throw UnsupportedOperationException()
+    }
+
+    override fun fileKey(): Any {
+        throw UnsupportedOperationException()
+    }
+}
+
+@Parcelize
+class DummyParentFileKey : Parcelable
+
+@Parcelize
+class DummyParentDirectoryBasicFileAttributes : AbstractBasicFileAttributes() {
+    override val lastModifiedTime: FileTime
+        get() = FileTime.fromMillis(0)
+    override val lastAccessTime: FileTime
+        get() = FileTime.fromMillis(0)
+    override val creationTime: FileTime
+        get() = FileTime.fromMillis(0)
+    override val type: BasicFileType
+        get() = BasicFileType.DIRECTORY
+    override val size: Long
+        get() = 0
+    override val fileKey: Parcelable
+        get() = DummyParentFileKey()
+}
+
+val FileItem.isParentDirectoryItem: Boolean
+    get() = attributesNoFollowLinks is DummyParentDirectoryBasicFileAttributes
+
+fun createParentDirectoryItem(currentPath: Path): FileItem =
+    FileItem(
+        currentPath.resolve(".."),
+        Collator.getInstance().getCollationKeyForFileName(".."),
+        DummyParentDirectoryBasicFileAttributes(),
+        null,
+        null,
+        false,
+        MimeType.DIRECTORY
+    )

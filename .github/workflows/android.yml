@@ -1,0 +1,106 @@
+name: VoidRoot Android CI
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: android-actions/setup-android@v3
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            native/om-extract/target
+            native/om-sentinel/target
+          key: native-${{ runner.os }}-${{ hashFiles('native/**/Cargo.lock', 'native/**/Cargo.toml', 'native/**/src/**', 'native/om-launcher/om_launcher.c') }}
+          restore-keys: native-${{ runner.os }}-
+      - name: Static product checks
+        run: python3 tools/check_voidroot.py
+      - name: Configure external release signing
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          if [ -n "$RELEASE_KEYSTORE_BASE64" ]; then
+            umask 077
+            printf '%s' "$RELEASE_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/voidroot.jks"
+            echo "STORE_FILE=$RUNNER_TEMP/voidroot.jks" >> "$GITHUB_ENV"
+            echo "STORE_PASSWORD=$STORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+          elif [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            echo 'Release signing secrets are required for a tag build' >&2
+            exit 1
+          fi
+      - name: Unit tests and release build
+        run: ./gradlew testDebugUnitTest assembleRelease --stacktrace
+      - name: Verify APK
+        run: |
+          mapfile -t APKS < <(find app/build/outputs/apk/release -maxdepth 1 -type f -name '*.apk' -print)
+          [[ ${#APKS[@]} -eq 1 ]] || { echo "Expected exactly one release APK, found ${#APKS[@]}" >&2; exit 1; }
+          APK=${APKS[0]}
+          python3 tools/check_voidroot.py --apk "$APK" --aapt2 "$ANDROID_HOME/build-tools/37.0.0/aapt2"
+          mkdir -p dist
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            [[ "$APK" != *-unsigned.apk ]] || { echo 'Tagged release must be signed' >&2; exit 1; }
+            "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose --print-certs "$APK"
+            cp "$APK" dist/VoidRoot-arm64-v8a.apk
+          elif [[ "$APK" == *-unsigned.apk ]]; then
+            cp "$APK" dist/VoidRoot-arm64-v8a-unsigned.apk
+          else
+            "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose --print-certs "$APK"
+            cp "$APK" dist/VoidRoot-arm64-v8a.apk
+          fi
+          cd dist
+          sha256sum *.apk > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VoidRoot-arm64-v8a
+          path: dist/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-test-results
+          path: app/build/reports/tests/testDebugUnitTest/
+          if-no-files-found: ignore
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: VoidRoot-arm64-v8a
+          path: dist/
+      - name: Publish signed ARM64 release with generated changelog
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_NO_UPDATE_NOTIFIER: '1'
+          GH_NO_EXTENSION_UPDATE_NOTIFIER: '1'
+          GH_TELEMETRY: '0'
+        run: |
+          test -f dist/VoidRoot-arm64-v8a.apk
+          (cd dist && sha256sum -c SHA256SUMS)
+          gh release create "$GITHUB_REF_NAME" dist/VoidRoot-arm64-v8a.apk dist/SHA256SUMS \
+            --title "VoidRoot $GITHUB_REF_NAME" --generate-notes

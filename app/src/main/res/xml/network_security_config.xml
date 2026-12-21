@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2026 OpenManager
+  ~ All Rights Reserved.
+  -->
+
+<network-security-config
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="InsecureBaseConfiguration">
+
+    <!-- Base Configuration:
+         - Cleartext HTTP is allowed: WebDAV servers are addresses the user types, and on a home or
+           office network they are plain http on any private IP (http://192.168.1.100:8080,
+           10.x, 172.16-31.x). A domain-config cannot list IP ranges, so allowing only names such
+           as "localhost" or ".lan" refused them (GitHub issue #6). The app's own requests are
+           https URLs.
+         - Trust only the system CA certificates in production builds (protects against rogue
+           user CA injection). -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <!-- Debug Overrides:
+         Allow user-installed certificates strictly in debug builds for development, testing, and proxy inspection. -->
+    <debug-overrides>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </debug-overrides>
+
+</network-security-config>

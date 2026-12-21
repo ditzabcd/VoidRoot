@@ -1,0 +1,1 @@
+Initial VoidRoot release. Local file manager and toolkit with optional, explicitly authorized root access.

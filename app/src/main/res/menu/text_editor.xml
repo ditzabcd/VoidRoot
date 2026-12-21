@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2019 Hai Zhang <dreaming.in.code.zh@gmail.com>
+  ~ All Rights Reserved.
+  -->
+
+<menu
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <item
+        android:id="@+id/action_save"
+        android:icon="@drawable/save_icon_control_normal_24dp"
+        android:orderInCategory="10"
+        android:title="@string/save"
+        app:showAsAction="always"
+        tools:ignore="AlwaysShowAction" />
+
+    <item
+        android:id="@+id/action_save_as"
+        android:icon="@drawable/ic_editor_save_as_24dp"
+        android:orderInCategory="11"
+        android:title="@string/om_text_editor_save_as"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_open_files"
+        android:orderInCategory="12"
+        android:icon="@drawable/ic_editor_open_files_24dp"
+        android:title="@string/om_text_editor_open_files"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_preview_html"
+        android:icon="@drawable/ic_editor_preview_web_24dp"
+        android:orderInCategory="15"
+        android:title="@string/om_editor_preview_html"
+        android:visible="false"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_undo"
+        android:icon="@drawable/ic_undo_24dp"
+        android:orderInCategory="20"
+        android:title="@string/text_editor_undo"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_redo"
+        android:icon="@drawable/ic_redo_24dp"
+        android:orderInCategory="30"
+        android:title="@string/text_editor_redo"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_search"
+        android:icon="@drawable/search_icon_control_normal_24dp"
+        android:orderInCategory="40"
+        android:title="@string/text_editor_search"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/action_toggle_edit"
+        android:icon="@drawable/ic_editor_lock_open_24dp"
+        android:orderInCategory="45"
+        android:title="@string/text_editor_read_only"
+        app:showAsAction="always"
+        tools:ignore="AlwaysShowAction" />
+
+    <!-- Overflow menu (MT Manager). Previous / next position are keys of the bottom bar. -->
+    <item
+        android:id="@+id/action_syntax"
+        android:icon="@drawable/ic_code_24dp"
+        android:orderInCategory="60"
+        android:title="@string/text_editor_syntax"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_smali_reference"
+        android:icon="@drawable/ic_code_24dp"
+        android:orderInCategory="61"
+        android:title="@string/om_smali_reference"
+        android:visible="false"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_goto_line"
+        android:icon="@drawable/ic_editor_goto_line_24dp"
+        android:orderInCategory="70"
+        android:title="@string/text_editor_goto_line"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_toggle_comment"
+        android:icon="@drawable/ic_editor_comment_24dp"
+        android:orderInCategory="72"
+        android:title="@string/om_editor_toggle_comment"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_translation_mode"
+        android:orderInCategory="72"
+        android:title="@string/om_translation_menu"
+        android:visible="false"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_format_code"
+        android:icon="@drawable/ic_editor_format_code_24dp"
+        android:orderInCategory="73"
+        android:title="@string/om_editor_format_code"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_minify_code"
+        android:icon="@drawable/ic_editor_minify_code_24dp"
+        android:orderInCategory="74"
+        android:title="@string/om_editor_minify_code"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_axml_id2name"
+        android:icon="@drawable/ic_editor_id2name_24dp"
+        android:orderInCategory="79"
+        android:checkable="true"
+        android:checked="true"
+        android:visible="false"
+        android:title="@string/om_text_editor_id2name"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_word_wrap"
+        android:icon="@drawable/ic_editor_wrap_text_24dp"
+        android:orderInCategory="80"
+        android:checkable="true"
+        android:checked="true"
+        android:title="@string/text_editor_word_wrap"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_line_numbers"
+        android:icon="@drawable/ic_editor_line_numbers_24dp"
+        android:orderInCategory="81"
+        android:checkable="true"
+        android:checked="true"
+        android:title="@string/text_editor_line_numbers"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_show_invisibles"
+        android:icon="@drawable/ic_editor_space_bar_24dp"
+        android:orderInCategory="81"
+        android:checkable="true"
+        android:checked="false"
+        android:title="@string/om_text_editor_show_invisibles"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_read_only"
+        android:visible="false"
+        android:icon="@drawable/lock_icon_white_24dp"
+        android:orderInCategory="82"
+        android:checkable="true"
+        android:checked="false"
+        android:title="@string/text_editor_read_only"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_theme"
+        android:icon="@drawable/ic_palette_swatch_24dp"
+        android:orderInCategory="90"
+        android:title="@string/text_editor_theme"
+        app:showAsAction="never" />
+
+    <!-- Colorful or plain text, next to the theme (a565: the switch was only in Preferences). -->
+    <item
+        android:id="@+id/action_syntax_highlighting"
+        android:icon="@drawable/ic_code_24dp"
+        android:orderInCategory="91"
+        android:checkable="true"
+        android:checked="true"
+        android:title="@string/text_editor_syntax_highlighting"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_read_aloud"
+        android:icon="@drawable/ic_play_arrow_24dp"
+        android:orderInCategory="65"
+        android:title="@string/om_tts_read_aloud"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_file_stats"
+        android:icon="@drawable/information_icon_white_24dp"
+        android:orderInCategory="95"
+        android:title="@string/text_editor_file_stats"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_line_endings"
+        android:icon="@drawable/ic_editor_line_endings_24dp"
+        android:orderInCategory="100"
+        android:title="@string/text_editor_line_endings"
+        app:showAsAction="never">
+        <menu>
+            <item
+                android:id="@+id/action_line_endings_lf"
+                android:title="@string/text_editor_line_endings_unix" />
+            <item
+                android:id="@+id/action_line_endings_crlf"
+                android:title="@string/text_editor_line_endings_windows" />
+        </menu>
+    </item>
+
+    <item
+        android:id="@+id/action_encoding"
+        android:icon="@drawable/ic_editor_encoding_24dp"
+        android:orderInCategory="105"
+        android:title="@string/text_editor_encoding"
+        app:showAsAction="never">
+        <menu />
+    </item>
+
+    <item
+        android:id="@+id/action_preferences"
+        android:icon="@drawable/settings_icon_white_24dp"
+        android:orderInCategory="110"
+        android:title="@string/text_editor_preferences"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_reload"
+        android:icon="@drawable/reset_icon_white_24dp"
+        android:orderInCategory="120"
+        android:title="@string/reload"
+        app:showAsAction="never" />
+</menu>

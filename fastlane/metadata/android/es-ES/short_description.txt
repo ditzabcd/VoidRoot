@@ -1,0 +1,1 @@
+Gestor local de archivos y herramientas root para Android

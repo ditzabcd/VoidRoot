@@ -1,0 +1,27 @@
+android {
+    signingConfigs {
+        release {
+            def properties = null
+            def propertiesFile = rootProject.file('signing.properties')
+            if (propertiesFile.exists()) {
+                properties = new Properties()
+                properties.load(propertiesFile.newDataInputStream())
+            }
+            def getString = { String propertyName, String environmentName ->
+                return properties?.get(propertyName) ?: System.getenv(environmentName)
+            }
+
+            def storeFilePath = getString('storeFile', 'STORE_FILE')
+            def storePasswordValue = getString('storePassword', 'STORE_PASSWORD')
+            def keyAliasValue = getString('keyAlias', 'KEY_ALIAS')
+            def keyPasswordValue = getString('keyPassword', 'KEY_PASSWORD')
+            if (storeFilePath && storePasswordValue && keyAliasValue && keyPasswordValue &&
+                    rootProject.file(storeFilePath).isFile()) {
+                storeFile rootProject.file(storeFilePath)
+                storePassword storePasswordValue
+                keyAlias keyAliasValue
+                keyPassword keyPasswordValue
+            }
+        }
+    }
+}

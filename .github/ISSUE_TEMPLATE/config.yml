@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 👍 Most voted requests / Peticiones más votadas
+    url: https://github.com/ditzabcd/VoidRoot/issues
+    about: Review existing VoidRoot issues before opening a new request.
+  - name: 🔒 Security vulnerability / Vulnerabilidad de seguridad
+    url: https://github.com/ditzabcd/VoidRoot/security/advisories/new
+    about: Please do not post vulnerabilities in public issues / No publiques vulnerabilidades en issues abiertos.

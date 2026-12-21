@@ -1,0 +1,1047 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ OpenManager - MT-Style Dual Pane Activity Layout
+  ~ Unified Top Toolbar, Split Panels, MT-Style Bottom Bar, and Activity DrawerLayout.
+  -->
+<androidx.drawerlayout.widget.DrawerLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/drawerLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <!-- Custom background (Settings > Appearance): one static image behind the panels, already
+         blurred and darkened; gone with the default background. -->
+    <ImageView
+        android:id="@+id/customBackground"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:importantForAccessibility="no"
+        android:visibility="gone" />
+
+    <!-- Activity Main Content -->
+    <LinearLayout
+        android:id="@+id/activityRoot"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="#151515"
+        android:fitsSystemWindows="false">
+
+        <View
+            android:id="@+id/statusBarScrim"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:background="#151515" />
+
+        <!-- 1. Top Unified MT-Style Toolbar -->
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/mainToolbar"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:minHeight="44dp"
+            android:background="#151515"
+            app:navigationIcon="@drawable/menu_icon_control_normal_24dp"
+            app:navigationIconTint="@android:color/white"
+            app:navigationContentDescription="@string/open_navigation_drawer"
+            app:contentInsetStartWithNavigation="0dp"
+            app:contentInsetStart="0dp"
+            app:contentInsetEnd="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageButton
+                    android:id="@+id/btnMainBack"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_gravity="center_vertical"
+                    android:background="?selectableItemBackgroundBorderless"
+                    android:src="@drawable/arrow_back_icon_white_24dp"
+                    android:contentDescription="@string/file_list_action_navigate_up"
+                    android:visibility="gone"
+                    app:tint="@android:color/white" />
+
+                <LinearLayout
+                    android:id="@+id/layoutPathTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:orientation="vertical"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="?selectableItemBackground"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp">
+
+                    <TextView
+                        android:id="@+id/tvPathTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:singleLine="true"
+                        android:ellipsize="middle"
+                        android:textSize="13.5sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        android:text="/storage/emulated/0/" />
+
+                    <TextView
+                        android:id="@+id/tvStatsSubtitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:singleLine="true"
+                        android:ellipsize="end"
+                        android:textSize="10sp"
+                        android:textColor="#A0A0A0"
+                        android:text="@string/om_loading_dots" />
+                </LinearLayout>
+
+                <!-- Quick filter (MT style): typing filters the active panel at once, no dialog. -->
+                <EditText
+                    android:id="@+id/etQuickFilter"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:hint="@string/om_quick_filter_hint"
+                    android:imeOptions="actionDone|flagNoExtractUi"
+                    android:importantForAutofill="no"
+                    android:inputType="text"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:singleLine="true"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#A0A0A0"
+                    android:textSize="15sp"
+                    android:visibility="gone" />
+
+                <ImageButton
+                    android:id="@+id/btnQuickFilterClose"
+                    android:layout_width="38dp"
+                    android:layout_height="match_parent"
+                    android:background="?selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/om_quick_filter_close"
+                    android:src="@drawable/close_icon_white_24dp"
+                    android:visibility="gone"
+                    app:tint="@android:color/white" />
+
+                <ImageButton
+                    android:id="@+id/btnMainMore"
+                    android:layout_width="38dp"
+                    android:layout_height="match_parent"
+                    android:background="?selectableItemBackgroundBorderless"
+                    android:src="@drawable/more_vertical_icon_white_24dp"
+                    android:contentDescription="@string/om_more_options"
+                    app:tint="@android:color/white" />
+            </LinearLayout>
+        </androidx.appcompat.widget.Toolbar>
+
+        <!-- 2. Panels Container (Horizontal Split for Dual Pane), with the resize handle on top -->
+        <FrameLayout
+            android:id="@+id/panelsFrame"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+        <LinearLayout
+            android:id="@+id/panelsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal">
+
+            <me.zhanghai.android.files.ui.ExactFrameLayout
+                android:id="@+id/containerPanelA"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="#363636" />
+
+            <View
+                android:id="@+id/paneDivider"
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:background="#1D1D1D" />
+
+            <me.zhanghai.android.files.ui.ExactFrameLayout
+                android:id="@+id/containerPanelB"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="#242424" />
+        </LinearLayout>
+
+            <!-- Drag sideways to resize the panels, to a side to hide one; tap for equal halves (#19).
+                 Placed by translationX on the divider, so its gravity stays physical. -->
+            <me.zhanghai.android.files.filelist.PaneResizeHandleView
+                android:id="@+id/paneResizeHandle"
+                android:layout_width="36dp"
+                android:layout_height="56dp"
+                android:layout_gravity="bottom|left"
+                android:layout_marginBottom="10dp"
+                android:contentDescription="@string/om_panel_resize_handle"
+                tools:ignore="RtlHardcoded" />
+        </FrameLayout>
+
+        <!-- 3. MT-Style Bottom Bar -->
+        <LinearLayout
+            android:id="@+id/bottomBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="44dp"
+            android:orientation="horizontal"
+            android:gravity="top"
+            android:background="#202020">
+
+            <!-- Normal Mode: [<] [>] [+] [⇆] [↑] -->
+            <LinearLayout
+                android:id="@+id/bottomBarNormal"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageButton
+                    android:id="@+id/btnBottomBack"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?selectableItemBackgroundBorderless"
+                    android:src="@drawable/arrow_back_chevron_white_24dp"
+                    android:contentDescription="@string/om_action_back"
+                    app:tint="@android:color/white" />
+
+                <ImageButton
+                    android:id="@+id/btnBottomForward"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?selectableItemBackgroundBorderless"
+                    android:src="@drawable/arrow_forward_chevron_white_24dp"
+                    android:contentDescription="@string/om_action_forward"
+                    app:tint="@android:color/white" />
+
+                <ImageButton
+                    android:id="@+id/btnBottomAdd"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?selectableItemBackgroundBorderless"
+                    android:src="@drawable/add_icon_white_24dp"
+                    android:contentDescription="@string/om_action_new"
+                    app:tint="@android:color/white" />
+
+                <ImageButton
+                    android:id="@+id/btnBottomSwap"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_mt_swap"
+                    android:contentDescription="@string/om_sync_panels"
+                    app:tint="@android:color/white" />
+
+                <ImageButton
+                    android:id="@+id/btnBottomHome"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?selectableItemBackgroundBorderless"
+                    android:src="@drawable/home_icon_white_24dp"
+                    android:contentDescription="@string/om_action_home_dir"
+                    app:tint="@android:color/white" />
+            </LinearLayout>
+
+            <!-- Selection Mode: [X] [Copiar] [Mover] [Borrar] [Más...] (MT Manager style with ImageButtons matching bottomBarNormal) -->
+            <LinearLayout
+                android:id="@+id/bottomBarSelection"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:visibility="gone">
+
+                <ImageButton
+                    android:id="@+id/btnSelectionClose"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?selectableItemBackgroundBorderless"
+                    android:src="@drawable/close_icon_white_24dp"
+                    android:contentDescription="@string/om_action_cancel_selection"
+                    app:tint="@android:color/white" />
+
+                <!-- One tap to select everything (it used to be in ⋮ or a long press on ✕). -->
+                <ImageButton
+                    android:id="@+id/btnSelectAll"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?selectableItemBackgroundBorderless"
+                    android:src="@drawable/select_all_icon_white_24dp"
+                    android:contentDescription="@string/om_menu_select_all"
+                    app:tint="@android:color/white" />
+
+                <ImageButton
+                    android:id="@+id/btnCopyOpposite"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?selectableItemBackgroundBorderless"
+                    android:src="@drawable/copy_icon_white_24dp"
+                    android:contentDescription="@string/om_action_copy_other_panel_desc"
+                    app:tint="@android:color/white" />
+
+                <ImageButton
+                    android:id="@+id/btnMoveOpposite"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?selectableItemBackgroundBorderless"
+                    android:src="@drawable/move_icon_white_24dp"
+                    android:contentDescription="@string/om_action_move_other_panel_desc"
+                    app:tint="@android:color/white" />
+
+                <ImageButton
+                    android:id="@+id/btnDeleteSelection"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?selectableItemBackgroundBorderless"
+                    android:src="@drawable/delete_icon_white_24dp"
+                    android:contentDescription="@string/om_action_delete_selected"
+                    app:tint="@android:color/white" />
+
+                <ImageButton
+                    android:id="@+id/btnMoreSelection"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?selectableItemBackgroundBorderless"
+                    android:src="@drawable/more_vertical_icon_white_24dp"
+                    android:contentDescription="@string/om_more_options"
+                    app:tint="@android:color/white" />
+            </LinearLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- MT-Style Navigation Drawer (Sliding 300dp from start) -->
+    <LinearLayout
+        android:id="@+id/navigationDrawerView"
+        android:layout_width="300dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        android:background="#303030"
+        android:orientation="vertical"
+        android:fitsSystemWindows="false">
+
+        <!-- Drawer Header -->
+        <LinearLayout
+            android:id="@+id/layoutDrawerHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="44dp"
+            android:background="#151515"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="18dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="6dp">
+
+            <!-- Centered on the icon column of the items below (16dp + 36dp / 2), and the title
+                 starts where their labels start (66dp). -->
+            <ImageView
+                android:id="@+id/drawerHeaderLogo"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/ic_openmanager_logo" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="16dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/drawerHeaderTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="OpenManager"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Open Source Edition"
+                    android:textColor="#888888"
+                    android:textSize="11.5sp" />
+            </LinearLayout>
+
+            <!-- One tap between the light and the dark theme (as MT Manager's night mode). -->
+            <ImageButton
+                android:id="@+id/btnDrawerNightMode"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_night_mode_24dp"
+                app:tint="@android:color/white"
+                android:contentDescription="@string/om_theme_switch_dark" />
+
+            <ImageButton
+                android:id="@+id/btnDrawerSettings"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?selectableItemBackgroundBorderless"
+                android:src="@drawable/settings_icon_white_24dp"
+                app:tint="@android:color/white"
+                android:contentDescription="@string/om_nav_settings" />
+        </LinearLayout>
+
+        <!-- Drawer Content -->
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/drawerScrollView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false">
+
+            <!-- Shorter than the room: the list takes only its height and the footer follows it,
+                 with no gap above About and Exit; taller: it scrolls above the fixed footer
+                 (FileListActivity.fitDrawerContent). -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp">
+
+                <!-- Section: Local -->
+                <TextView
+                    android:id="@+id/tvDrawerLocalHeader"
+                    android:layout_width="match_parent"
+                    android:layout_height="28dp"
+                    android:gravity="center_vertical"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:text="@string/om_nav_section_local"
+                    android:textColor="#888888"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <!-- Section contents fold under their header (FileListActivity.setupDrawerSections). -->
+                <LinearLayout
+                    android:id="@+id/drawerSectionLocal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- Root Directory Item -->
+                    <LinearLayout
+                        android:id="@+id/drawerItemRoot"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="?selectableItemBackground"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="16dp"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="16dp"
+                        android:paddingBottom="4dp">
+
+                        <FrameLayout
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/drawer_icon_circle">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/device_icon_white_24dp"
+                                app:tint="#DCDCDC" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="14dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/om_nav_root_title"
+                                android:textColor="#FFFFFF"
+                                android:textSize="14.5sp" />
+
+                            <ProgressBar
+                                android:id="@+id/progressRootStorage"
+                                style="?android:attr/progressBarStyleHorizontal"
+                                android:layout_width="match_parent"
+                                android:layout_height="3dp"
+                                android:layout_marginTop="4dp"
+                                android:layout_marginBottom="4dp"
+                                android:progress="100"
+                                android:progressTint="#2196F3" />
+
+                            <TextView
+                                android:id="@+id/tvRootStorageStats"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/om_nav_root_subtitle"
+                                android:textColor="#888888"
+                                android:textSize="11.5sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Internal Storage Directory Item -->
+                    <LinearLayout
+                        android:id="@+id/drawerItemInternal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="?selectableItemBackground"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="16dp"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="16dp"
+                        android:paddingBottom="4dp">
+
+                        <FrameLayout
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/drawer_icon_circle">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/sd_card_icon_white_24dp"
+                                app:tint="#DCDCDC" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="14dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/om_nav_internal_storage"
+                                android:textColor="#FFFFFF"
+                                android:textSize="14.5sp" />
+
+                            <ProgressBar
+                                android:id="@+id/progressInternalStorage"
+                                style="?android:attr/progressBarStyleHorizontal"
+                                android:layout_width="match_parent"
+                                android:layout_height="3dp"
+                                android:layout_marginTop="4dp"
+                                android:layout_marginBottom="4dp"
+                                android:progress="80"
+                                android:progressTint="#2196F3" />
+
+                            <TextView
+                                android:id="@+id/tvInternalStorageStats"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="/storage/emulated/0"
+                                android:textColor="#888888"
+                                android:textSize="11.5sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Downloads Shortcut -->
+                    <LinearLayout
+                        android:id="@+id/drawerItemDownloads"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:background="?selectableItemBackground"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp">
+
+                        <FrameLayout
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/drawer_icon_circle">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/download_icon_white_24dp"
+                                app:tint="#DCDCDC" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="14dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/om_nav_downloads"
+                                android:textColor="#FFFFFF"
+                                android:textSize="14.5sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="/storage/emulated/0/Download"
+                                android:textColor="#888888"
+                                android:textSize="11.5sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Android/data Shortcut -->
+                    <LinearLayout
+                        android:id="@+id/drawerItemAndroidData"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:background="?selectableItemBackground"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp">
+
+                        <FrameLayout
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/drawer_icon_circle">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/directory_icon_white_24dp"
+                                app:tint="#42A5F5" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="14dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Android/data"
+                                android:textColor="#FFFFFF"
+                                android:textSize="14.5sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/om_nav_android_data_subtitle"
+                                android:textColor="#888888"
+                                android:textSize="11.5sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Dynamic User-Added Storages Container -->
+                    <LinearLayout
+                        android:id="@+id/layoutCustomStorages"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                    <!-- Add Storage Item (SAF / Document Tree) -->
+                    <LinearLayout
+                        android:id="@+id/drawerItemAddStorage"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:background="?selectableItemBackground"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp">
+
+                        <FrameLayout
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/drawer_icon_circle">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/add_icon_white_24dp"
+                                app:tint="#42A5F5" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:text="@string/om_nav_add_storage"
+                            android:textColor="#42A5F5"
+                            android:textSize="14.5sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Section: Bookmarks (Settings > show bookmarks in the sidebar) -->
+                <TextView
+                    android:id="@+id/tvDrawerBookmarksHeader"
+                    android:layout_width="match_parent"
+                    android:layout_height="28dp"
+                    android:layout_marginTop="2dp"
+                    android:gravity="center_vertical"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:text="@string/om_bookmarks_title"
+                    android:textColor="#888888"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:id="@+id/layoutDrawerBookmarks"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <!-- Section: Tools, one row each. Settings is the gear in the header, and About and
+                     Exit stay pinned at the bottom, so the list is shorter and Exit always shows. -->
+                <TextView
+                    android:id="@+id/tvDrawerToolsHeader"
+                    android:layout_width="match_parent"
+                    android:layout_height="28dp"
+                    android:layout_marginTop="2dp"
+                    android:gravity="center_vertical"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:text="@string/om_nav_tools"
+                    android:textColor="#888888"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/drawerSectionTools"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- APK Tools / Apktool -->
+                    <LinearLayout
+                        android:id="@+id/drawerItemApktool"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:background="?selectableItemBackground"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp">
+
+                        <FrameLayout
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/drawer_icon_circle">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_apktool"
+                                app:tint="#4CAF50" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:text="@string/om_nav_apktool_tools"
+                            android:textColor="#FFFFFF"
+                            android:textSize="14.5sp" />
+                    </LinearLayout>
+
+                    <!-- Installed Apps -->
+                    <LinearLayout
+                        android:id="@+id/drawerItemInstalledApps"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:background="?selectableItemBackground"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp">
+
+                        <FrameLayout
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/drawer_icon_circle">
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_apps_white_24dp"
+                                app:tint="#DCDCDC" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:text="@string/navigation_installed_apps"
+                            android:textColor="#FFFFFF"
+                            android:textSize="14.5sp" />
+                    </LinearLayout>
+
+                    <!-- Running Apps -->
+                    <LinearLayout
+                        android:id="@+id/drawerItemRunningApps"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:background="?selectableItemBackground"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp">
+
+                        <FrameLayout
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/drawer_icon_circle">
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_running_apps_white_24dp"
+                                app:tint="#DCDCDC" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:text="@string/navigation_running_apps"
+                            android:textColor="#FFFFFF"
+                            android:textSize="14.5sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/drawerItemTextEditor"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:background="?selectableItemBackground"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp">
+
+                        <FrameLayout
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/drawer_icon_circle">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/file_text_icon"
+                                app:tint="#DCDCDC" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:text="@string/om_nav_text_editor"
+                            android:textColor="#FFFFFF"
+                            android:textSize="14.5sp" />
+                    </LinearLayout>
+
+                    <!-- Terminal (long press: SSH/Telnet profiles) -->
+                    <LinearLayout
+                        android:id="@+id/drawerItemTerminal"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:background="?selectableItemBackground"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp">
+
+                        <FrameLayout
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/drawer_icon_circle">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/terminal_icon_white_24dp"
+                                app:tint="#DCDCDC" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:text="@string/om_nav_terminal"
+                            android:textColor="#FFFFFF"
+                            android:textSize="14.5sp" />
+                    </LinearLayout>
+
+                    <!-- Connections hub (SSH, Telnet, FTP, SFTP, SMB, WebDAV, FTP server) -->
+                    <LinearLayout
+                        android:id="@+id/drawerItemConnections"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:background="?selectableItemBackground"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp">
+
+                        <FrameLayout
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/drawer_icon_circle">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_conn_hub"
+                                app:tint="#DCDCDC" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:text="@string/om_connections_title"
+                            android:textColor="#FFFFFF"
+                            android:textSize="14.5sp" />
+                    </LinearLayout>
+
+                    <!-- Recycle Bin (hidden while it is turned off) -->
+                    <LinearLayout
+                        android:id="@+id/drawerItemRecycleBin"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:background="?selectableItemBackground"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp">
+
+                        <FrameLayout
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/drawer_icon_circle">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/delete_icon_white_24dp"
+                                app:tint="#DCDCDC" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:text="@string/drawer_item_recycle_bin_title"
+                            android:textColor="#FFFFFF"
+                            android:textSize="14.5sp" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <!-- Always visible, whatever the drawer holds above. -->
+        <View
+            android:id="@+id/drawerFooterDivider"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#3D3D3D" />
+
+        <LinearLayout
+            android:id="@+id/drawerFooter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/drawerItemAbout"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:background="?selectableItemBackground"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/about_icon_white_24dp"
+                    app:tint="#DCDCDC" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/om_nav_about"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14.5sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/drawerItemExit"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:background="?selectableItemBackground"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/exit_to_app_icon_white_24dp"
+                    app:tint="#DCDCDC" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/om_menu_exit"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14.5sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- The room below the footer when the list is short (fitDrawerContent). -->
+        <View
+            android:id="@+id/drawerBottomSpace"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+</androidx.drawerlayout.widget.DrawerLayout>

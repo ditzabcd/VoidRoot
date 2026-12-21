@@ -1,0 +1,1 @@
+Primera versión de VoidRoot. Gestor y herramientas locales con acceso root opcional y autorizado explícitamente.

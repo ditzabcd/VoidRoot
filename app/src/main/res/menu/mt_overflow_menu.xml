@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 OpenManager
+  ~ All Rights Reserved.
+  -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/mt_menu_empty_recycle_bin"
+        android:icon="@drawable/delete_icon_white_24dp"
+        android:title="@string/empty_recycle_bin_title"
+        android:visible="false" />
+
+    <item
+        android:id="@+id/mt_menu_search"
+        android:icon="@drawable/search_icon_control_normal_24dp"
+        android:title="@string/om_menu_search_files" />
+
+    <item
+        android:id="@+id/mt_menu_search_results"
+        android:icon="@drawable/visibility_icon_white_24dp"
+        android:title="@string/om_menu_search_results"
+        android:visible="false" />
+
+    <item
+        android:id="@+id/mt_menu_search_text"
+        android:icon="@drawable/file_document_icon"
+        android:title="@string/om_menu_search_text_replace" />
+
+    <item
+        android:id="@+id/mt_menu_find_duplicates"
+        android:icon="@drawable/filter_icon_control_normal_24dp"
+        android:title="@string/om_menu_duplicate_finder" />
+
+    <item
+        android:id="@+id/mt_menu_filter"
+        android:icon="@drawable/filter_icon_control_normal_24dp"
+        android:title="@string/om_menu_filter" />
+
+    <item
+        android:id="@+id/mt_menu_sort"
+        android:icon="@drawable/sort_icon_control_normal_24dp"
+        android:title="@string/om_menu_sort_view" />
+
+    <item
+        android:id="@+id/mt_menu_select_all"
+        android:icon="@drawable/select_all_icon_white_24dp"
+        android:title="@string/om_menu_select_all" />
+
+    <item
+        android:id="@+id/mt_menu_hidden_files"
+        android:icon="@drawable/visibility_icon_white_24dp"
+        android:title="@string/om_menu_show_hidden" />
+
+    <item
+        android:id="@+id/mt_menu_swap_windows"
+        android:icon="@drawable/ic_mt_swap"
+        android:title="@string/om_menu_swap_panels" />
+
+    <item
+        android:id="@+id/mt_menu_bookmarks"
+        android:icon="@drawable/bookmark_icon_white_24dp"
+        android:title="@string/om_bookmarks_title" />
+
+    <item
+        android:id="@+id/mt_menu_set_as_home"
+        android:icon="@drawable/home_icon_white_24dp"
+        android:title="@string/om_menu_set_home" />
+
+    <item
+        android:id="@+id/mt_menu_export_file_list"
+        android:icon="@drawable/file_document_icon"
+        android:title="@string/action_export_file_list" />
+
+</menu>

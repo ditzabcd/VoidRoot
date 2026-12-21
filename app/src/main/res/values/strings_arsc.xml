@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 OpenManager
+  ~ All Rights Reserved.
+  -->
+<resources>
+    <string name="arsc_editor_title">ARSC Resource Editor</string>
+    <string name="arsc_tab_strings">Strings</string>
+    <string name="arsc_tab_resources">Resources</string>
+    <string name="arsc_tab_packages">Packages</string>
+    <string name="arsc_save_success">ARSC resources saved successfully</string>
+    <string name="arsc_save_failed">Error saving ARSC: %s</string>
+    <string name="arsc_edit_dialog_title">Edit string #%d</string>
+    <string name="arsc_unsaved_changes">You have unsaved changes in the resource table. Do you want to save them before leaving?</string>
+    <string name="arsc_empty_list">No results found</string>
+    <string name="open_as_arsc_editor">ARSC editor</string>
+</resources>
