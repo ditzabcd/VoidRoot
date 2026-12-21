@@ -50,6 +50,15 @@ jobs:
           elif [[ "$GITHUB_REF" == refs/tags/* ]]; then
             echo 'Release signing secrets are required for a tag build' >&2
             exit 1
+          else
+            # PR/push artifacts are for fresh-install CI testing only. Never use this
+            # disposable identity for a published release or app updates.
+            umask 077
+            keytool -genkeypair -noprompt \
+              -keystore "$RUNNER_TEMP/voidroot-ci.jks" \
+              -storepass voidroot-ci-only -keypass voidroot-ci-only \
+              -alias voidroot-ci -keyalg RSA -keysize 3072 -validity 30 \
+              -dname 'CN=VoidRoot CI Test Key'
           fi
       - name: Unit tests and release build
         run: ./gradlew testDebugUnitTest assembleRelease --stacktrace
@@ -65,7 +74,12 @@ jobs:
             "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose --print-certs "$APK"
             cp "$APK" dist/VoidRoot-arm64-v8a.apk
           elif [[ "$APK" == *-unsigned.apk ]]; then
-            cp "$APK" dist/VoidRoot-arm64-v8a-unsigned.apk
+            "$ANDROID_HOME/build-tools/37.0.0/apksigner" sign \
+              --ks "$RUNNER_TEMP/voidroot-ci.jks" --ks-key-alias voidroot-ci \
+              --ks-pass pass:voidroot-ci-only --key-pass pass:voidroot-ci-only \
+              --out dist/VoidRoot-arm64-v8a-ci-signed.apk "$APK"
+            "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose --print-certs \
+              dist/VoidRoot-arm64-v8a-ci-signed.apk
           else
             "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose --print-certs "$APK"
             cp "$APK" dist/VoidRoot-arm64-v8a.apk
