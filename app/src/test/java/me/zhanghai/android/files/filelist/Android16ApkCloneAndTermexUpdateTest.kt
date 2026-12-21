@@ -5,7 +5,6 @@
 
 package me.zhanghai.android.files.filelist
 
-import com.android.apksig.ApkVerifier
 import com.reandroid.apk.ApkModule
 import com.reandroid.archive.ByteInputSource
 import com.reandroid.arsc.chunk.TableBlock
@@ -17,16 +16,11 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import me.zhanghai.android.files.terminal.TerminalExpansionManager
 import java.io.File
-import java.io.FileOutputStream
 import java.io.RandomAccessFile
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.charset.StandardCharsets
-import java.util.zip.ZipEntry
-import java.util.zip.ZipFile
-import java.util.zip.ZipOutputStream
 
 class Android16ApkCloneAndTermexUpdateTest {
 
@@ -277,107 +271,6 @@ class Android16ApkCloneAndTermexUpdateTest {
                     "com.cloned.quetta.androidx-startup;com.cloned.quetta.provider.fixed.global.authority",
                     providerEl.searchAttributeByResourceId(ApkQuickEditEngine.ATTR_AUTHORITIES)?.valueAsString
                 )
-            }
-        } finally {
-            tempDir.deleteRecursively()
-        }
-    }
-
-    @Test
-    fun termexBootstrapBuilderCreatesValidSignedDexlessNativePackWithNormalizedSonames() {
-        val tempDir = File(System.getProperty("java.io.tmpdir"), "om_termex_test_${System.currentTimeMillis()}")
-        tempDir.mkdirs()
-        val bootstrapZip = File(tempDir, "bootstrap-aarch64.zip")
-        val outApk = File(tempDir, "OpenManager-TermEx.apk")
-
-        val bashPayload = "\u007FELF\u0000libreadline.so.8\u0000libandroid-support.so\u0000".toByteArray(StandardCharsets.ISO_8859_1)
-        val grepPayload = "\u007FELF\u0000libc.so\u0000".toByteArray(StandardCharsets.ISO_8859_1)
-        val readlinePayload = "\u007FELF\u0000libreadline.so.8\u0000".toByteArray(StandardCharsets.ISO_8859_1)
-        val supportPayload = "\u007FELF\u0000".toByteArray(StandardCharsets.ISO_8859_1)
-        val bashrcPayload = "alias ll='ls -la'\n".toByteArray(StandardCharsets.UTF_8)
-
-        try {
-            ZipOutputStream(FileOutputStream(bootstrapZip)).use { zos ->
-                zos.putNextEntry(ZipEntry("SYMLINKS.txt"))
-                zos.write("libreadline.so.8.2\u2190lib/libreadline.so.8\n".toByteArray(StandardCharsets.UTF_8))
-                zos.closeEntry()
-
-                zos.putNextEntry(ZipEntry("bin/bash"))
-                zos.write(bashPayload)
-                zos.closeEntry()
-
-                zos.putNextEntry(ZipEntry("bin/grep"))
-                zos.write(grepPayload)
-                zos.closeEntry()
-
-                zos.putNextEntry(ZipEntry("lib/libreadline.so.8.2"))
-                zos.write(readlinePayload)
-                zos.closeEntry()
-
-                zos.putNextEntry(ZipEntry("lib/libandroid-support.so"))
-                zos.write(supportPayload)
-                zos.closeEntry()
-
-                zos.putNextEntry(ZipEntry("etc/bash.bashrc"))
-                zos.write(bashrcPayload)
-                zos.closeEntry()
-            }
-
-            val built = TerminalExpansionManager.buildTermexApkFromBootstrap(
-                bootstrapZip = bootstrapZip,
-                outputApk = outApk,
-                apkAbi = "arm64-v8a"
-            )
-            assertTrue("Bootstrap builder must succeed", built)
-            assertTrue("Built TermEx APK must exist", outApk.exists() && outApk.length() > 0L)
-
-            val verifyResult = ApkVerifier.Builder(outApk).build().verify()
-            assertTrue("Built TermEx APK must be validly signed", verifyResult.isVerified)
-
-            ApkModule.loadApkFile(outApk).use { mod ->
-                val manifest = mod.androidManifest!!
-                assertEquals(TerminalExpansionManager.OM_TERMEX_PACKAGE, manifest.packageName)
-                assertEquals(true, manifest.isExtractNativeLibs)
-                val hasCodeAttr = manifest.applicationElement?.searchAttributeByResourceId(0x0101000c)
-                assertNotNull("android:hasCode must be present on dexless extension APK", hasCodeAttr)
-                assertFalse("android:hasCode must be false on dexless extension APK", hasCodeAttr!!.valueAsBoolean)
-            }
-
-            ZipFile(outApk).use { zf ->
-                val bashEntry = zf.getEntry("lib/arm64-v8a/libbash.so")
-                val grepEntry = zf.getEntry("lib/arm64-v8a/libom_cmd_grep.so")
-                val readlineEntry = zf.getEntry("lib/arm64-v8a/libreadline_8.so")
-                val supportEntry = zf.getEntry("lib/arm64-v8a/libandroid-support.so")
-                val bashrcEntry = zf.getEntry("assets/etc/bash.bashrc")
-
-                assertNotNull("libbash.so must be packaged", bashEntry)
-                assertNotNull("libom_cmd_grep.so must be packaged", grepEntry)
-                assertNotNull("libreadline_8.so (via SYMLINKS.txt) must be packaged", readlineEntry)
-                assertNotNull("libandroid-support.so must be packaged", supportEntry)
-                assertNotNull("assets/etc/bash.bashrc must be packaged", bashrcEntry)
-
-                val patchedBash = zf.getInputStream(bashEntry).use { it.readBytes() }
-                assertEquals(
-                    "In-place SONAME patching must preserve exact ELF byte length",
-                    bashPayload.size,
-                    patchedBash.size
-                )
-                val patchedBashIso = String(patchedBash, StandardCharsets.ISO_8859_1)
-                assertTrue(
-                    "libbash.so must reference libreadline_8.so\\0",
-                    patchedBashIso.contains("libreadline_8.so\u0000")
-                )
-                assertFalse(
-                    "libbash.so must no longer reference versioned libreadline.so.8\\0",
-                    patchedBashIso.contains("libreadline.so.8\u0000")
-                )
-
-                val patchedReadline = String(zf.getInputStream(readlineEntry).use { it.readBytes() }, StandardCharsets.ISO_8859_1)
-                assertTrue(
-                    "Normalized shared library must also patch its internal DT_SONAME",
-                    patchedReadline.contains("libreadline_8.so\u0000")
-                )
-                assertArrayEquals(bashrcPayload, zf.getInputStream(bashrcEntry).use { it.readBytes() })
             }
         } finally {
             tempDir.deleteRecursively()

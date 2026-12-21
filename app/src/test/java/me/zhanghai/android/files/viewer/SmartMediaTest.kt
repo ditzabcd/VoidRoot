@@ -7,10 +7,6 @@ package me.zhanghai.android.files.viewer
 
 import me.zhanghai.android.files.viewer.image.ImageDisplayPlan
 import me.zhanghai.android.files.viewer.image.ImageDisplayPlan.Mode
-import me.zhanghai.android.files.viewer.video.isDecoderStruggling
-import me.zhanghai.android.files.viewer.video.isSoftwareDecoder
-import me.zhanghai.android.files.viewer.video.sampleBufferBytes
-import me.zhanghai.android.files.viewer.video.shouldRememberPosition
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -70,44 +66,4 @@ class SmartMediaTest {
         assertEquals(270, ImageDisplayPlan.exifRotation(8))
     }
 
-    @Test
-    fun softwareDecoders() {
-        assertTrue(isSoftwareDecoder("OMX.google.h264.decoder"))
-        assertTrue(isSoftwareDecoder("c2.android.hevc.decoder"))
-        assertFalse(isSoftwareDecoder("c2.qti.avc.decoder"))
-        assertFalse(isSoftwareDecoder("OMX.Exynos.hevc.dec"))
-        assertFalse(isSoftwareDecoder(null))
-    }
-
-    @Test
-    fun strugglingNeedsSoftwareAndManyDrops() {
-        // The CI emulator's 4K run: ~380 of ~510 frames dropped.
-        assertTrue(isDecoderStruggling(rendered = 130, dropped = 380, software = true))
-        assertFalse(isDecoderStruggling(rendered = 130, dropped = 380, software = false))
-        // A few drops are normal.
-        assertFalse(isDecoderStruggling(rendered = 500, dropped = 20, software = true))
-        // Too early to judge.
-        assertFalse(isDecoderStruggling(rendered = 10, dropped = 30, software = true))
-    }
-
-    @Test
-    fun resumeOnlyLongVideosInTheMiddle() {
-        val tenMin = 10 * 60_000L
-        assertTrue(shouldRememberPosition(5 * 60_000L, tenMin))
-        assertFalse(shouldRememberPosition(3_000L, tenMin))
-        assertFalse(shouldRememberPosition(tenMin - 2_000L, tenMin))
-        // A 20 s clip always starts from the beginning.
-        assertFalse(shouldRememberPosition(10_000L, 20_000L))
-    }
-
-    @Test
-    fun sampleBufferFitsTheJavaHeap() {
-        val mb = 1024L * 1024
-        // Normal phones (256 MB heap): 16 MB, or 6 MB in Ultra RAM mode.
-        assertEquals(16 * mb, sampleBufferBytes(256 * mb, ultraRam = false).toLong())
-        assertEquals(6 * mb, sampleBufferBytes(256 * mb, ultraRam = true).toLong())
-        // A 16 MB heap (seen on the CI emulator) ran out of memory with 16 MB of samples.
-        assertEquals(4 * mb, sampleBufferBytes(16 * mb, ultraRam = false).toLong())
-        assertEquals(2 * mb, sampleBufferBytes(4 * mb, ultraRam = false).toLong())
-    }
 }

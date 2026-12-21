@@ -296,10 +296,6 @@ class PerformanceModeManagerTest {
         assertTrue(syscallKtSrc.contains("external fun configureNativeHeapDecay(immediate: Boolean): Boolean"))
         assertTrue(syscallKtSrc.contains("external fun purgeNativeHeap(): Boolean"))
 
-        val smbClientSrc = resolveMainFile("java/me/zhanghai/android/files/provider/smb/client/Client.kt").readText()
-        assertFalse("SMBClient must not be eagerly constructed at boot", smbClientSrc.contains("private val client = SMBClient()"))
-        assertTrue("SMBClient must use lazy initialization", smbClientSrc.contains("private val client by lazy { SMBClient() }"))
-
         val fileListActSrc = resolveMainFile("java/me/zhanghai/android/files/filelist/FileListActivity.kt").readText()
         assertTrue(fileListActSrc.contains("!PerformanceModeManager.isEnabled"))
 

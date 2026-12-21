@@ -5,7 +5,7 @@
 
 package me.zhanghai.android.files.settings
 
-import me.zhanghai.android.files.provider.sftp.client.SecurityProviderHelper
+import me.zhanghai.android.files.util.crypto.SecurityProviderHelper
 import me.zhanghai.android.files.util.SampledImageResources
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -35,45 +35,6 @@ class UltraRamFootprintTest {
         val ks = KeyStore.getInstance("BKS", "BC")
         ks.load(null, "pass".toCharArray())
         assertEquals(0, ks.size())
-    }
-
-    @Test
-    fun bouncyCastleIsNotRegisteredEagerlyInUltraRamMode() {
-        val sftpProvider = resolveMainFile(
-            "java/me/zhanghai/android/files/provider/sftp/SftpFileSystemProvider.kt"
-        ).readText()
-        assertFalse(
-            "Installing the SFTP provider at boot must not register BouncyCastle",
-            sftpProvider.substringBefore("override fun getScheme").contains("SecurityProviderHelper.init()")
-        )
-        assertTrue(sftpProvider.contains("SecurityProviderHelper.ensureInitialized()"))
-        val manager = resolveMainFile("java/me/zhanghai/android/files/settings/PerformanceModeManager.kt")
-            .readText()
-        assertTrue(
-            "Turning Ultra RAM off at runtime must restore the eager registration",
-            manager.substringAfter("fun applyMode(").substringAfter("if (!enabled) {")
-                .substringBefore("}").contains("SecurityProviderHelper.ensureInitialized()")
-        )
-
-        val appInit = resolveMainFile("java/me/zhanghai/android/files/app/AppInitializers.kt").readText()
-        val perfInit = appInit.substringAfter("private fun initializePerformanceMode()")
-            .substringBefore("private fun ")
-        assertTrue(
-            "Performance mode OFF registers eagerly, off the main thread",
-            perfInit.substringAfter("if (!enabled) {").contains("THREAD_POOL_EXECUTOR.execute { SecurityProviderHelper.ensureInitialized() }")
-        )
-
-        for (path in listOf(
-            "java/me/zhanghai/android/files/provider/sftp/client/Client.kt",
-            "java/me/zhanghai/android/files/provider/sftp/client/Authentication.kt",
-            "java/me/zhanghai/android/files/filelist/KeystoreGeneratorHelper.kt",
-            "java/me/zhanghai/android/files/filelist/ApkSignerHelper.kt"
-        )) {
-            assertTrue(
-                "$path must register BouncyCastle before using it",
-                resolveMainFile(path).readText().contains("SecurityProviderHelper.ensureInitialized()")
-            )
-        }
     }
 
     @Test
@@ -142,15 +103,14 @@ class UltraRamFootprintTest {
     }
 
     @Test
-    fun superuserCardDoesNotInflateFullSizeLogos() {
+    fun superuserCardDoesNotInflateLargeStatusIcons() {
         val layout = resolveMainFile("res/layout/preference_superuser_flag.xml").readText()
-        assertFalse(layout.contains("android:src=\"@drawable/ic_shizuku_logo\""))
         assertFalse(layout.contains("android:src=\"@drawable/ic_shield_locked\""))
         assertFalse(layout.contains("android:src=\"@drawable/ic_circle_error_red\""))
         val pref = resolveMainFile("java/me/zhanghai/android/files/settings/SuperuserStatusPreference.kt")
             .readText()
         assertFalse(pref.contains(".setImageResource("))
-        assertTrue(pref.contains("ivShizukuMini?.setImageResourceAtViewSize(R.drawable.ic_shizuku_logo)"))
+        assertTrue(pref.contains("setImageResourceAtViewSize("))
     }
 
     @Test

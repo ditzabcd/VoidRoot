@@ -238,7 +238,6 @@ class DeadManProtectionManagerTest {
             type = SuperuserDetector.SuperuserType.DFROOT,
             isRootGranted = false,
             isRootEnabledInSettings = true,
-            isShizukuReady = false,
             hasDfRoot = true,
             suVersion = null,
             managerPackage = "com.dfroot",
